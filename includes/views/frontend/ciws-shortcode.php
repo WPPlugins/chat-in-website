@@ -23,7 +23,7 @@ if (!empty($account_row)) {
         // WhatsApp Web/Desktop URL
         $wh_url = "https://web.whatsapp.com/send?phone=";
         if (!empty($default_text)) {
-            $wh_url .= $account_number . "?text=" . $default_text;
+            $wh_url .= $account_number . "&text=" . $default_text;
         }
     } elseif ($url_for_desktop == 'api' && !empty($account_number)) {
         // WhatsApp Moble URL
@@ -39,7 +39,7 @@ if (!empty($account_row)) {
         $mob_wh_url = "https://web.whatsapp.com/send?phone=
         ";
         if (!empty($default_text)) {
-            $mob_wh_url .= $account_number . "?text=" . $default_text;
+            $mob_wh_url .= $account_number . "&text=" . $default_text;
         }
     } elseif ($url_for_mobile == 'api' && !empty($account_number)) {
         // WhatsApp Moble URL

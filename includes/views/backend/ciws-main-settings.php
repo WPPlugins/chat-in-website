@@ -23,6 +23,7 @@ $ciws_main_settings = get_option('ciws_main_settings');
         $ciws_tabs = array(
 
             'url' => array('label' => __('URL Settings', 'chat-in-website'), 'icon' => 'dashicons dashicons-admin-site'),
+            'display' => array('label' => __('Display Settings', 'chat-in-website'), 'icon' => 'dashicons dashicons-welcome-view-site'),
             'woocommerce' => array('label' => __('WooCommerce Button Option', 'chat-in-website'), 'icon' => 'dashicons dashicons-cart'),
 
         );
@@ -56,7 +57,7 @@ $ciws_main_settings = get_option('ciws_main_settings');
             <?php
 
             include(CIWS_PATH . '/includes/views/backend/settings-boxes/ciws-url-settings.php');
-
+            include(CIWS_PATH . '/includes/views/backend/settings-boxes/ciws-display-settings.php');
             include(CIWS_PATH . '/includes/views/backend/settings-boxes/ciws-woocommerce-settings.php');
 
             ?>

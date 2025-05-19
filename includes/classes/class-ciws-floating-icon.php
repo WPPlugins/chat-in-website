@@ -20,6 +20,11 @@ if (!class_exists('CIWS_Floating_Icon')) {
           
             $form_label = (!empty($ciws_floating_settings['layout']['form_label'])) ? $ciws_floating_settings['layout']['form_label'] : [];
             $form_label_array = maybe_unserialize($form_label);
+            $ciws_main_settings = get_option('ciws_main_settings');
+            if (!$this->ciws_should_show_floating_icon($ciws_main_settings)) {
+                return;
+            }
+
             if ($box_status == 'floating') {
                 include(CIWS_PATH . '/includes/views/frontend/ciws-floating-icon-with-box.php');
             }  else {

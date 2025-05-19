@@ -1,4 +1,4 @@
-<?php 
+<?php
 defined('ABSPATH') or die('No script kiddies please!!');
 if (!class_exists('CIWS_Library')) {
 
@@ -15,7 +15,7 @@ if (!class_exists('CIWS_Library')) {
             die('No script kiddies please!!');
         }
 
-       
+
 
         /**
          * Fetches the account row from account table
@@ -33,7 +33,30 @@ if (!class_exists('CIWS_Library')) {
             return $account_row;
         }
 
-       
+        /**
+         * 
+         * to show in specific page
+         * @param mixed $main_settings
+         * @return bool
+         */
+        function ciws_should_show_floating_icon($main_settings)
+        {
+            if (empty($main_settings['display']))
+                return true;
+
+            $display = $main_settings['display'];
+
+
+            if (is_front_page() && !empty($display['home_page']))
+                return false;
+            if (is_archive() && !empty($display['archive_page']))
+                return false;
+
+
+            return true;
+        }
+
+
     }
 
     // Initialize the class as a global variable

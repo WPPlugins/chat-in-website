@@ -553,7 +553,7 @@ a.ciws-floating-btn-content-wrap {
 .ciws-floating-left.ciws-floating-button-wrapper {
     position: fixed;
     left: 10%;
-    bottom: 40px; 
+    bottom: 20px; 
 }
 .ciws-floating-button-wrapper{
     z-index: 9999;
@@ -1004,7 +1004,7 @@ a.ciws-btn-content-wrap:hover {
         height: 50px;
     }
     .ciws-floating-right.ciws-floating-button-wrapper {
-        bottom: 15px;
+        bottom: 20px;
     }
         .ciws-field {
     display: inline-block;

@@ -189,23 +189,25 @@ if (!class_exists('CIWS_CRUD')) {
                 && current_user_can('manage_options')
             ) {
                 // Sanitize input data
-                // echo "<pre>";
-                // print_r($_POST);
-                // echo "</pre>";
-                // die();
+         
                 $open_in_new_tab = isset($_POST['ciws_main_settings']['url']['open_in_new_tab']) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['url']['open_in_new_tab'])) : '';
                 $url_for_desktop = isset($_POST['ciws_main_settings']['url']['url_for_desktop']) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['url']['url_for_desktop'])) : '';
                 $url_for_mobile = isset($_POST['ciws_main_settings']['url']['url_for_mobile']) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['url']['url_for_mobile'])) : '';
                 $button_status = isset($_POST['ciws_main_settings']['woocommerce']['button_status']) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['woocommerce']['button_status'])) : '';
                 $button_position = isset($_POST['ciws_main_settings']['woocommerce']['button_position']) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['woocommerce']['button_position'])) : '';
                 $woo_button_account = isset($_POST['ciws_main_settings']['woocommerce']['woo_button_account']) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['woocommerce']['woo_button_account'])) : '';
-
+                $home_page = (isset($_POST['ciws_main_settings']['display']['home_page'])) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['display']['home_page'])) : '';
+                $archive_page = (isset($_POST['ciws_main_settings']['display']['archive_page'])) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['display']['archive_page'])) : '';
                 // Create sanitized data array
                 $main_settings_sanitized_data = array(
                     'url' => array(
                         'open_in_new_tab' => $open_in_new_tab,
                         'url_for_desktop' => $url_for_desktop,
                         'url_for_mobile' => $url_for_mobile,
+                    ),
+                    'display' => array(
+                        'home_page' => $home_page,
+                        'archive_page' => $archive_page,
                     ),
                     'woocommerce' => array(
                         'button_status' => $button_status,

@@ -93,7 +93,7 @@ a.ciws-btn-content-wrap:hover {
 .ciws-floating-right.ciws-floating-button-wrapper {
     position: fixed;
     right: 10px;
-    bottom: 10px;
+    bottom: 20px;
 }
 .ciws-floating-btn-title.ciws-floating-btn-info-attr {
     font-size: 16px;
@@ -441,7 +441,7 @@ a.ciws-floating-btn-content-wrap.ciws-floating-box {
 .ciws-floating-left.ciws-floating-button-wrapper {
     position: fixed;
     left: 10px;
-    bottom: 10px;
+    bottom: 20px;
 }
 .ciws-floating-left .ciws-floating-box-wrap::after{
 	left: 36px;

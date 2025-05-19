@@ -23,10 +23,9 @@ $wh_url = '';
 
 if ($url_for_desktop == 'web') {
     // WhatsApp Web/Desktop URL
-    $wh_url = "https://web.whatsapp.com/send?phone=
-        ";
+    $wh_url = "https://web.whatsapp.com/send?phone=";
     if (!empty($default_text)) {
-        $wh_url .= $account_number . "?text=" . $default_text;
+        $wh_url .= $account_number . "&text=" . $default_text;
     }
 } elseif ($url_for_desktop == 'api' && !empty($account_number)) {
     // WhatsApp Moble URL
@@ -40,10 +39,9 @@ if ($url_for_desktop == 'web') {
 $mob_wh_url = '';
 if ($url_for_mobile == 'protocol') {
     // WhatsApp Web/Desktop URL
-    $mob_wh_url = "https://web.whatsapp.com/send?phone=
-    ";
+    $mob_wh_url = "https://web.whatsapp.com/send?phone=";
     if (!empty($default_text)) {
-        $mob_wh_url .= $account_number . "?text=" . $default_text;
+        $mob_wh_url .= $account_number . "&text=" . $default_text;
     }
 } elseif ($url_for_mobile == 'api' && !empty($account_number)) {
     // WhatsApp Moble URL
