@@ -24,8 +24,10 @@ if (!class_exists('CIWS_Floating_Icon')) {
             if (!$this->ciws_should_show_floating_icon($ciws_main_settings)) {
                 return;
             }
-
-            if ($box_status == 'floating') {
+            if ($box_status == 'greeting') {
+                include(CIWS_PATH . '/includes/views/frontend/ciws-greeting-template.php');
+            }
+            elseif ($box_status == 'floating') {
                 include(CIWS_PATH . '/includes/views/frontend/ciws-floating-icon-with-box.php');
             }  else {
                 include(CIWS_PATH . '/includes/views/frontend/ciws-floating-icon.php');

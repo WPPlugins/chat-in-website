@@ -20,6 +20,45 @@ jQuery(document).ready(function ($) {
     }
   });
 
+  $("body").on("click", ".ciws-icon-prev", function () {
+    var dataLogo = $(this).find("img").data("logo") || "ciws-whatsapp";
+
+    // Find the closest floating image
+    var floatingImg = $(".ciws-floating-icon-wrap img");
+
+    if (floatingImg.length === 0) {
+      console.warn("Floating image not found.");
+      return;
+    }
+
+    var currentSrc = floatingImg.attr("src");
+    if (!currentSrc) {
+      console.warn("Floating image src is empty or undefined.");
+      return;
+    }
+
+    var basePath = currentSrc.substring(0, currentSrc.lastIndexOf("/") + 1);
+    var newSrc = basePath + dataLogo + ".svg";
+
+    // Update the image src
+    floatingImg.attr("src", newSrc);
+    $(".floating-icon-img").val(dataLogo);
+    // Update active class
+    $(this).siblings().removeClass("ciws-active");
+    $(this).addClass("ciws-active");
+  });
+    /**
+   * account sorting 
+   */
+    $('#ciws-selected-accounts').sortable({
+      update: function () {
+          let ids = [];
+          $('#ciws-selected-accounts .ciws-selected-account-item').each(function () {
+              ids.push($(this).data('id'));
+          });
+          $('#ciws-selected-accounts-input').val(ids.join(','));
+      }
+  });
   /**
    * Open Media Uploader
    */
@@ -376,7 +415,7 @@ jQuery(document).ready(function ($) {
       //$(".ciws-floating-box-template").show();
       $(".ciws-mulitple-account").show();
       $(".ciws-single-account").hide();
-    } else if (selectedValue === "none") {
+    } else if (selectedValue === "none" || selectedValue === "greeting" ) {
       $(".ciws-single-account").show();
 
       $(".ciws-mulitple-account").hide();
@@ -453,7 +492,7 @@ jQuery(document).ready(function ($) {
       $("#ciws-selected-accounts").append(
         `<li class="ciws-selected-account-item" data-id="${accountId}">
             ${accountName}
-            <button class="ciws-remove-account">Remove</button>
+            <button class="ciws-remove-account"><span class="dashicons dashicons-trash"></span></button>
         </li>`
       );
 
@@ -509,5 +548,14 @@ jQuery(document).ready(function ($) {
       }
       $(this).attr("class", classes.join(" "));
     });
+  });
+    $(".ciws-close-btn").click(function () {
+    $(".ciws-floating-box-wrap").hide();
+  });
+      $("a.ciws-floating-box").click(function () {
+    $(".ciws-greeting-box-wrap").toggle();
+  });
+      $(".ciws-close-btn.ciws-gretting-close").click(function () {
+    $(".ciws-greeting-box-wrap").hide();
   });
 });

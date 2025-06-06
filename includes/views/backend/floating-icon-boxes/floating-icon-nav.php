@@ -5,7 +5,7 @@
 
         'select-account' => array('label' => __('Select Accounts', 'chat-in-website'), 'icon' => 'dashicons dashicons-admin-users'),
         'layout' => array('label' => __('Layout Settings', 'chat-in-website'), 'icon' => 'dashicons dashicons-layout'),
-        'display' => array('label' => __('Display Settings', 'chat-in-website'), 'icon' => 'dashicons dashicons-welcome-view-site'),
+        
 
     );
 

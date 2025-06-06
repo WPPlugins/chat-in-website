@@ -13,22 +13,7 @@ if(!empty($button_title_color)){
     wp_add_inline_style('ciws-frontend-custom', $customize_button_title_color);
 }
 }
-// if($customize == 1) {
-// if(!empty($floating_button_fill_color)) {
-//     $customize_floating_button_title_color = ".ciws-floating-button .ciws-floating-icon-wrap {background-color:" .esc_attr( $floating_button_fill_color ) . '}';
-//     wp_add_inline_style('ciws-frontend-custom', $customize_floating_button_title_color);
-// }
-// if(!empty($floating_button_fill_color)) {
-//     $customize_floating_button_title_color1 = ".ciws-floating-button .ciws-floating-btn-info-wrap {background-color:" .esc_attr( $floating_button_fill_color ) . '}';
-//     wp_add_inline_style('ciws-frontend-custom', $customize_floating_button_title_color1);
-// }
 
-
-// if(!empty($floating_button_title_color)) {
-//     $customize_floating_button_title_color = ".ciws-floating-btn-info-wrap .ciws-floating-btn-title {color:" .esc_attr( $floating_button_title_color ) . '}';
-//     wp_add_inline_style('ciws-frontend-custom', $customize_floating_button_title_color);
-// }
-// }
 if ($customize == 1) {
     if (!empty($floating_button_fill_color)) {
         $customize_floating_button_title_color = ".ciws-floating-button .ciws-floating-icon-wrap {background-color:" . esc_attr($floating_button_fill_color) . '}';

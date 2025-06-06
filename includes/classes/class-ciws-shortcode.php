@@ -25,6 +25,6 @@ if (!class_exists('CIWS_Shortcode')) {
             return $shortcode_html;
         }
     }
-
+        
     new CIWS_Shortcode();
 }

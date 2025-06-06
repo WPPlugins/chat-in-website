@@ -51,7 +51,7 @@ defined('ABSPATH') or die('No script kiddies please!!');
             <?php esc_html_e('Default Message', 'chat-in-website'); ?>
         </label>
         <div class="ciws-field ciws-checkbox-toggle">
-            <textarea name="ciws_settings[account][default_msg]" class="ciws-bknd-txt-area" required="required" rows="4"
+            <textarea name="ciws_settings[account][default_msg]" class="ciws-bknd-txt-area" rows="4"
                 cols="50"><?php echo (!empty($ciws_account_settings['account']['default_msg'])) ? esc_attr(rtrim($ciws_account_settings['account']['default_msg'])) : ''; ?></textarea>
         </div>
 

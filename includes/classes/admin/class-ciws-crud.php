@@ -115,7 +115,7 @@ if (!class_exists('CIWS_CRUD')) {
         {
             if (!empty($_POST['ciws_floating_icon_settings_nonce_field']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['ciws_floating_icon_settings_nonce_field'])), 'ciws_floating_icon_settings_nonce') && current_user_can('manage_options')) {
                 //sanitize account array 
-               
+                
                 $ciws_floating_account_id = (isset($_POST['ciws_floating_settings']['select_account']['ciws_floating_account_id'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['select_account']['ciws_floating_account_id'])) : '';
                 $ciws_floating_account_ids = (isset($_POST['ciws_floating_settings']['select_account']['ciws_floating_account_ids'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['select_account']['ciws_floating_account_ids'])) : '';
                 $button_heading = (isset($_POST['ciws_floating_settings']['layout']['button_heading'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['layout']['button_heading'])) : '';
@@ -130,10 +130,13 @@ if (!class_exists('CIWS_CRUD')) {
                 $floating_template = (isset($_POST['ciws_floating_settings']['layout']['floating_template'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['layout']['floating_template'])) : 'ciws-floating-template-1';
                 $floating_box_template = (isset($_POST['ciws_floating_settings']['layout']['floating_box_template'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['layout']['floating_box_template'])) : 'ciws-floating-box-template-1';
                 $floating_position = (isset($_POST['ciws_floating_settings']['shortcode']['floating_position'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['shortcode']['floating_position'])) : '';
-                $desktop = (isset($_POST['ciws_floating_settings']['display']['desktop'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['display']['desktop'])) : '';
-                $mobile = (isset($_POST['ciws_floating_settings']['display']['mobile'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['display']['mobile'])) : '';
-
-
+               
+                $greeting_header_text = wp_kses_post(wp_unslash((!empty($_POST['ciws_floating_settings']['layout']['greeting_header_text'])) ? $_POST['ciws_floating_settings']['layout']['greeting_header_text'] : ''));
+                $greeting_button_text = (isset($_POST['ciws_floating_settings']['layout']['greeting_button_text'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['layout']['greeting_button_text'])) : '';
+                $greeting_message_text = wp_kses_post(wp_unslash((!empty($_POST['ciws_floating_settings']['layout']['greeting_message_text'])) ? $_POST['ciws_floating_settings']['layout']['greeting_message_text'] : ''));
+                $greeting_footer_text = wp_kses_post(wp_unslash((!empty($_POST['ciws_floating_settings']['layout']['greeting_footer_text'])) ? $_POST['ciws_floating_settings']['layout']['greeting_footer_text'] : ''));
+                $floating_position = (isset($_POST['ciws_floating_settings']['layout']['floating_position'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['layout']['floating_position'])) : '';
+                $icon_img = (isset($_POST['ciws_floating_settings']['layout']['icon_img'])) ? sanitize_text_field(wp_unslash($_POST['ciws_floating_settings']['layout']['icon_img'])) : 'ciws-whatsapp';
                 $floating_settings_sanitized_data = array(
                     'select_account' => array(
                         'ciws_floating_account_id' => $ciws_floating_account_id,
@@ -142,6 +145,7 @@ if (!class_exists('CIWS_CRUD')) {
                     ),
 
                     'layout' => array(
+                        'icon_img' => $icon_img,
                         'button_heading' => $button_heading,
                         'floating_template' => $floating_template,
                         'customize_status' => $customize_status,
@@ -154,13 +158,14 @@ if (!class_exists('CIWS_CRUD')) {
                         'floating_reply_info_text' => $floating_reply_info_text,
                         'floating_template' => $floating_template,
                         'floating_box_template' => $floating_box_template,
-
+                        'greeting_header_text' => $greeting_header_text,
+                        'greeting_button_text' => $greeting_button_text,
+                        'greeting_message_text' => $greeting_message_text,
+                        'greeting_box_template' => $greeting_box_template,
+                        'greeting_footer_text' => $greeting_footer_text,
+                         
                     ),
-                    'display' => array(
-                        'desktop' => $desktop,
-                        'mobile' => $mobile,
-
-                    )
+                   
 
 
                 );
@@ -198,6 +203,8 @@ if (!class_exists('CIWS_CRUD')) {
                 $woo_button_account = isset($_POST['ciws_main_settings']['woocommerce']['woo_button_account']) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['woocommerce']['woo_button_account'])) : '';
                 $home_page = (isset($_POST['ciws_main_settings']['display']['home_page'])) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['display']['home_page'])) : '';
                 $archive_page = (isset($_POST['ciws_main_settings']['display']['archive_page'])) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['display']['archive_page'])) : '';
+                $desktop = (isset($_POST['ciws_main_settings']['display']['desktop'])) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['display']['desktop'])) : '';
+                $mobile = (isset($_POST['ciws_main_settings']['display']['mobile'])) ? sanitize_text_field(wp_unslash($_POST['ciws_main_settings']['display']['mobile'])) : '';
                 // Create sanitized data array
                 $main_settings_sanitized_data = array(
                     'url' => array(
@@ -208,6 +215,8 @@ if (!class_exists('CIWS_CRUD')) {
                     'display' => array(
                         'home_page' => $home_page,
                         'archive_page' => $archive_page,
+                        'desktop' => $desktop,
+                        'mobile' => $mobile,
                     ),
                     'woocommerce' => array(
                         'button_status' => $button_status,

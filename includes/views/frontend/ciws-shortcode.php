@@ -16,39 +16,7 @@ if (!empty($account_row)) {
     $default_text = (!empty($account_details['account']['default_msg'])) ? $account_details['account']['default_msg'] : '';
     $button_fill_color = (!empty($account_details['shortcode']['button_fill_color'])) ? $account_details['shortcode']['button_fill_color'] : '';
     $button_title_color = (!empty($account_details['shortcode']['button_title_color'])) ? $account_details['shortcode']['button_title_color'] : '';
-    $wh_url = '';
-    
-   
-    if ($url_for_desktop == 'web') {
-        // WhatsApp Web/Desktop URL
-        $wh_url = "https://web.whatsapp.com/send?phone=";
-        if (!empty($default_text)) {
-            $wh_url .= $account_number . "&text=" . $default_text;
-        }
-    } elseif ($url_for_desktop == 'api' && !empty($account_number)) {
-        // WhatsApp Moble URL
-        $wh_url = "https://api.whatsapp.com/send?phone=" . $account_number;
-        if (!empty($default_text)) {
-            $wh_url .= "&text=" . $default_text;
-        }
-        $wh_url .= "&type=phone_number&app_absent=0";
-    }
-    $mob_wh_url = '';
-    if ($url_for_mobile == 'protocol') {
-        // WhatsApp Web/Desktop URL
-        $mob_wh_url = "https://web.whatsapp.com/send?phone=
-        ";
-        if (!empty($default_text)) {
-            $mob_wh_url .= $account_number . "&text=" . $default_text;
-        }
-    } elseif ($url_for_mobile == 'api' && !empty($account_number)) {
-        // WhatsApp Moble URL
-        $mob_wh_url = "https://api.whatsapp.com/send?phone=" . $account_number;
-        if (!empty($default_text)) {
-            $mob_wh_url .= "&text=" . $default_text;
-        }
-        $mob_wh_url .= "&type=phone_number&app_absent=0";
-    }
+    include('ciws-url-link.php');
 
 
     ?>

@@ -58,6 +58,11 @@ a.ciws-btn-content-wrap {
 
 /* floating button template css */
 
+.ciws-floating-left .ciws-floating-box-wrap {
+    left: 0;
+}
+
+
 a.ciws-floating-btn-content-wrap {
     display: flex;
     text-decoration: none;
@@ -295,16 +300,19 @@ div.ciws-reply-txt{
 .ciws-floating-box-wrap {
     display: flex;
     flex-direction: column;
-    /* width: max-content; */
+    width: max-content;
     border-radius: 10px;
     border: 1px solid #AEAEAE;
     background: #FFF;
-    position: sticky;
-    bottom: 10px;
-    left: 10px;
-    display: none;
+    position: absolute;
+    bottom: 100%;
+    right: 0;
     max-width: 400px;
+    display: none;
     margin-bottom: 10px;
+}
+.ciws-floating-button {
+    position: relative;
 }
 .ciws-floating-left .ciws-floating-box-wrap::before{
     right: unset;
@@ -467,6 +475,164 @@ a.ciws-floating-btn-content-wrap.ciws-floating-computer-url {
     justify-content: flex-start;
 }
 
+.ciws-close-btn {
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    border-radius: 100%;
+    top: 10px;
+    height: 20px;
+    width: 20px;
+    background: #d75151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+img.ciws-close-svg {
+    width: 16px;
+    height: auto;
+    text-align: revert;
+    vertical-align: middle;
+}
+
+.ciws-notification span {
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 170%;
+}
+.ciws-body-form-wrap {
+    max-height: 330px;
+    overflow: auto;
+}
+
+.ciws-greeting-box-wrap {
+    display: flex;
+    flex-direction: column;
+    /* width: max-content; */
+    border-radius: 10px;
+    border: 1px solid #AEAEAE;
+    background: #FFF;
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    display: none;
+    max-width: 400px;
+    margin-bottom: 10px;
+    min-width: 330px;
+}
+.ciws-floating-left .ciws-greeting-box-wrap {
+    left: 0;
+}
+.ciws-greeting-template-3 .ciws-greeting-header-wrap {
+    display: flex;
+    flex-direction: row;
+}
+.ciws-greeting-header-wrap {
+    display: inline-flex;
+    padding: 10px 15px;
+    border-radius: 10px 10px 0px 0px;
+    background: #30b348;
+    width: -webkit-fill-available;
+    align-items: center;
+    flex-direction: row;
+}
+.ciws-greeting-header-img-wrap {
+    height: 50px;
+    width: 50px;
+}
+.ciws-floating-right a.ciws-floating-btn-content-wrap.ciws-floating-box {
+    justify-content: flex-end;
+}
+
+.ciws-greeting-heading-desc {
+    margin-left: 10px;
+}
+.ciws-greeting-heading {
+    color: #FFF;
+    font-family: Helvetica;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    padding-top: 0px;
+}
+.ciws-greeting-heading p {
+    padding: 0;
+    margin: 0;
+}
+
+.ciws-greeting-main-body-wrap {
+    background-color: #ece5dd;
+    padding: 18px 24px 98px 18px;
+    position: relative;
+}
+.ciws-customize-specific .ciws-greeting-main-body-wrap::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../images/ciws-greeting-form-bg.png");
+    opacity: 0.4;
+}
+.ciws-greeting-main-content {
+    position: relative;
+}
+.ciws-greeting-main-content-txt {
+    margin: 8px 5px;
+    padding: 11px 12px 13px 12px;
+    background-color: #74e59b;
+    border-radius: 15px;
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 2px;
+}
+
+.ciws-greeting-cta-wrap{
+    text-align: center;
+    padding: 11px 25px 9px 25px;
+    cursor: pointer;
+    background-color: #ffffff;
+
+}
+.ciws-greeting-cta-wrap .ciws-button-wrapper {
+    justify-content: center;
+}
+.ciws-greeting-footer-wrap {
+    padding: 2px 25px 5px 25px;
+    text-align: center;
+    font-size: 12px;
+    background-color: #ffffff;
+    border-radius: 0px 0px 10px 10px;
+}
+.ciws-greeting-cta-btn .ciws-btn-info {
+    display: none;
+}
+.ciws-greeting-footer-wrap p {
+    margin: 0;
+}
+
+.ciws-greeting-cta-btn .ciws-icon-wrap {
+    width: 35px;
+    display: flex;
+    align-items: center;
+}
+.ciws-greeting-cta-btn .ciws-icon-wrap img {
+    width: 35px;
+    height: 25px;
+}
+.ciws-greeting-cta-btn .ciws-btn-title {
+    font-size: 15px;
+}   
+.ciws-greeting-heading-img img {
+    height: 50px;
+    width: 50px;
+    border-radius: 100px;
+}
+
+
+
 @media only screen and (max-width: 769px){
     .ciws-mob-hide{
         display: none;
@@ -516,4 +682,22 @@ a.ciws-floating-btn-content-wrap.ciws-floating-computer-url {
         display: none;
     }
     
+}
+@keyframes slide-up{
+    0%{
+        bottom: -700%;
+    }
+    100%{
+        bottom: 100%;
+    }
+}
+
+.ciws-greeting-box-wrap,
+.ciws-floating-box-wrap  {
+    animation-name: slide-up;
+    animation-duration: 0.7s;
+    -webkit-transition: width 0.5s ease-in-out;
+    -moz-transition: width 0.5s ease-in-out;
+    -o-transition: width 0.5s ease-in-out;
+    transition: width 0.5s ease-in-out;
 }
