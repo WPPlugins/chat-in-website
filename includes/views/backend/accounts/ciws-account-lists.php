@@ -18,6 +18,17 @@
     <h2 class="nav-tab-wrapper ciws-menu-list wp-clearfix">
         <?php esc_html_e('Account Lists', 'chat-in-website'); ?>
     </h2>
+    <?php
+    if (!empty($_GET['message']) && $_GET['message'] == 5) {
+        ?>
+        <div class="notice notice-info is-dismissible inline">
+            <p>
+                <?php esc_html_e('Account Created Successfully.', 'chat-in-website'); ?>
+            </p>
+        </div>
+        <?php
+    }
+    ?>
 
     <div class="ciws-settings-wrap ciws-menu-list-wrap">
         <div class="ciws-settings-section">

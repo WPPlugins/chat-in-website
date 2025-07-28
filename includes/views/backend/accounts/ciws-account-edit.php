@@ -11,7 +11,18 @@ $ciws_account_settings = maybe_unserialize($account_row->ciws_account_details	);
         ?>
         <div class="notice notice-info is-dismissible inline">
             <p>
-                <?php esc_html_e('Settings saved successfully.', 'chat-in-website'); ?>
+                <?php esc_html_e('Account saved successfully.', 'chat-in-website'); ?>
+            </p>
+        </div>
+        <?php
+    }
+    ?>
+     <?php
+    if (!empty($_GET['message']) && $_GET['message'] == 2) {
+        ?>
+        <div class="notice notice-info is-dismissible inline">
+            <p>
+                <?php esc_html_e('Account updated successfully.', 'chat-in-website'); ?>
             </p>
         </div>
         <?php

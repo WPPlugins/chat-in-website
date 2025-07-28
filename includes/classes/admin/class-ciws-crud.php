@@ -78,7 +78,7 @@ if (!class_exists('CIWS_CRUD')) {
                 // Handle success or failure
                 if ($check) {
                     $lastid = $wpdb->insert_id;
-                    wp_safe_redirect(wp_nonce_url(admin_url('admin.php?page=chat-in-website&account_id=' . $lastid . '&action=edit_account&message=1')));
+                    wp_safe_redirect(admin_url('admin.php?page=chat-in-website&message=5'));
                     exit;
                 } else {
                     wp_die(

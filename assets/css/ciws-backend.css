@@ -1169,6 +1169,13 @@ ul.ciws-icon-list li {
     transform: translateZ(0);
     -webkit-font-smoothing: subpixel-antialiased;
 }
+.ciws-floating-btn-content-wrap:hover {
+    opacity: 80%;
+}
+.ciws-contact-list {
+    box-sizing: border-box;
+}
+
 @media only screen and (max-width: 769px){
     .ciws-mob-hide{
         display: none;

@@ -117,7 +117,7 @@ $selected_accounts = (!empty($ciws_floating_settings['select_account']['ciws_flo
 
                                     // Generate WhatsApp URLs
                                     $wh_url = '';
-
+                                    $account_number = str_replace('+', '', $each_account_number);
                                     if ($url_for_desktop == 'web') {
                                         // WhatsApp Web/Desktop URL
                                         $wh_url = "https://web.whatsapp.com/send?phone=".$account_number;
@@ -127,6 +127,7 @@ $selected_accounts = (!empty($ciws_floating_settings['select_account']['ciws_flo
                                         }
                                     } elseif ($url_for_desktop == 'api' && !empty($account_number)) {
                                         // WhatsApp Moble URL
+                                      
                                         $wh_url = "https://api.whatsapp.com/send?phone=" . $account_number;
                                         if (!empty($default_text)) {
                                             $wh_url .= "&text=" . $default_text;

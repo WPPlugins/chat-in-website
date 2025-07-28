@@ -13,7 +13,7 @@ $box_status = (!empty($ciws_floating_settings['layout']['box_status'])) ? $ciws_
         <div class="ciws-field">
             <select name=" ciws_floating_settings[layout][box_status]" class="ciws-radio-toggle">
                 <option value="none" <?php echo selected($box_status, 'none'); ?>>
-                    <?php esc_html_e('None', 'chat-in-website'); ?>
+                    <?php esc_html_e('Floating Icon', 'chat-in-website'); ?>
                 </option>
                 <option value="floating" <?php echo selected($box_status, 'floating'); ?>>
                     <?php esc_html_e('Floating Box', 'chat-in-website'); ?>

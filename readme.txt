@@ -4,7 +4,7 @@ Tags: whatsapp chat, whatsapp button, whatsapp plugin, floating whatsapp, whatsa
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ Yes, the plugin is fully responsive and works on all screen sizes and major brow
 Yes, you can easily customize the color scheme to match your website design.
 
 == Changelog ==
+= 1.0.3 =
+*Fixed whatsapp api url issue.
+
 = 1.0.2 =
 *Added Greeting Box template.
 *Added two different icon options.
