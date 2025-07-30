@@ -56,7 +56,8 @@ if (!empty($account_row)) {
 
     <?php
     if (!empty($button_fill_color)) {
-        wp_enqueue_style('ciws-frontend-custom', CIWS_CSS_DIR . '/ciws-customize.css', array(), CIWS_VERSION);
+        wp_register_style('ciws-frontend-custom',false);
+        wp_enqueue_style('ciws-frontend-custom');
     }
     include(CIWS_PATH . '/includes/cores/ciws-customize.php');
 }

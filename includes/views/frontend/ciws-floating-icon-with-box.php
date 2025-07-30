@@ -308,6 +308,7 @@ $selected_accounts = (!empty($ciws_floating_settings['select_account']['ciws_flo
     </div>
     <?php
     if (!empty($floating_button_fill_color)) {
-        wp_enqueue_style('ciws-frontend-custom', CIWS_CSS_DIR . '/ciws-customize.css', array(), CIWS_VERSION);
+        wp_register_style('ciws-frontend-custom', false);
+        wp_enqueue_style('ciws-frontend-custom');
     }
     include(CIWS_PATH . '/includes/cores/ciws-customize.php');
