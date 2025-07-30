@@ -56,7 +56,7 @@ $icon_img = (!empty($ciws_floating_settings['layout']['icon_img'])) ? $ciws_floa
             </div>
             <div class="ciws-field-wrap">
                 <label>
-                    <?php esc_html_e('Icon Selection', 'chat-in-wp-pro'); ?>
+                    <?php esc_html_e('Icon Selection', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field logo-select">
 
@@ -89,7 +89,7 @@ $icon_img = (!empty($ciws_floating_settings['layout']['icon_img'])) ? $ciws_floa
 
             <div class="ciws-field-wrap ciws-floating-box-template <?php echo ($box_status == 'floating') ? '' : esc_attr("ciws-field-hide"); ?>">
                 <label>
-                    <?php esc_html_e('Floating Box Templates', 'chat-in-wp-pro'); ?>
+                    <?php esc_html_e('Floating Box Templates', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ciws-checkbox-toggle">
                     <select name="ciws_floating_settings[layout][floating_box_template]" class="ciws-floating-box-template-dropdown">
@@ -97,7 +97,7 @@ $icon_img = (!empty($ciws_floating_settings['layout']['icon_img'])) ? $ciws_floa
                         <?php for ($i = 1; $i <= 2; $i++) {
                         ?>
                             <option value="ciws-box-template-<?php echo esc_attr($i); ?>" <?php echo selected($selected_floating_box_templates, 'ciws-box-template-' . $i); ?>>
-                                <?php esc_html_e('Template', 'chat-in-wp-pro'); ?>
+                                <?php esc_html_e('Template', 'chat-in-website'); ?>
                                 <?php echo esc_html($i); ?>
                             </option>
                         <?php } ?>
@@ -107,7 +107,7 @@ $icon_img = (!empty($ciws_floating_settings['layout']['icon_img'])) ? $ciws_floa
             </div>
             <div class="ciws-field-wrap ciws-floating-box-template <?php echo ($box_status == 'floating') ? '' : esc_attr("ciws-field-hide"); ?>">
                 <label>
-                    <?php esc_html_e('Floating Box Text', 'chat-in-wp-pro'); ?>
+                    <?php esc_html_e('Floating Box Text', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ciws-checkbox-toggle">
                     <input name="ciws_floating_settings[layout][floating_title_text]" type="text" class="ciws-floating-box-title" value="<?php echo esc_attr($floating_title_text); ?>" required="required" />
@@ -115,7 +115,7 @@ $icon_img = (!empty($ciws_floating_settings['layout']['icon_img'])) ? $ciws_floa
             </div>
             <div class="ciws-field-wrap ciws-floating-box-template <?php echo ($box_status == 'floating') ? '' : esc_attr("ciws-field-hide"); ?>">
                 <label>
-                    <?php esc_html_e('Floating Box Sub Text', 'chat-in-wp-pro'); ?>
+                    <?php esc_html_e('Floating Box Sub Text', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ciws-checkbox-toggle">
                     <input name="ciws_floating_settings[layout][floating_sub_title_text]" type="text" class="ciws-floating-box-sub-title" value="<?php echo esc_attr($floating_sub_title_text); ?>" required="required" />
@@ -123,7 +123,7 @@ $icon_img = (!empty($ciws_floating_settings['layout']['icon_img'])) ? $ciws_floa
             </div>
             <div class="ciws-field-wrap ciws-floating-box-template <?php echo ($box_status == 'floating') ? '' : esc_attr("ciws-field-hide"); ?>">
                 <label>
-                    <?php esc_html_e('Floating Box Reply Info Text', 'chat-in-wp-pro'); ?>
+                    <?php esc_html_e('Floating Box Reply Info Text', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ciws-checkbox-toggle">
                     <input name="ciws_floating_settings[layout][floating_reply_info_text]" type="text" class="ciws-floating-box-reply-title" value="<?php echo esc_attr($floating_reply_info_text); ?>" required="required" />

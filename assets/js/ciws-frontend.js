@@ -8,7 +8,7 @@ jQuery(document).ready(function ($) {
     $("a.ciws-floating-box").click(function () {
     $(".ciws-greeting-box-wrap").toggle();
   });
-      $(".ciws-close-btn.ciws-gretting-close").click(function () {
+      $("body").on('click','.ciws-close-btn.ciws-gretting-close',function () {
     $(".ciws-greeting-box-wrap").hide();
   });
 

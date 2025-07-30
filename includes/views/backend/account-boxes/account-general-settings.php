@@ -13,7 +13,7 @@ defined('ABSPATH') or die('No script kiddies please!!');
     </div>
     <div class="ciws-field-wrap">
         <label>
-            <?php esc_html_e('Profile Photo', 'chat-in-wp-pro'); ?>
+            <?php esc_html_e('Profile Photo', 'chat-in-website'); ?>
         </label>
         <div class="ciws-field ciws-checkbox-toggle">
             <input type="button" class="ciws-profile-button" value="Click to Upload Profile Photo" />

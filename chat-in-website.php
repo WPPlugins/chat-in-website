@@ -4,7 +4,7 @@ defined('ABSPATH') or die('No script kiddies please!!');
  * Plugin Name:       Chat in Website
  * Plugin URI:        https://wpshuffle.com/wordpress-plugins/
  * Description:       Chat in Website is your ultimate WordPress plugin to engage users with dynamic chat and quick interaction options to Whatsapp.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.2
  * Requires PHP:      7.2
  * Author:            WP Shuffle
@@ -27,7 +27,7 @@ if (!class_exists('CIWS_Main')) {
             global $wpdb;
             defined('CIWS_PATH') or define('CIWS_PATH', untrailingslashit(plugin_dir_path(__FILE__)));
             defined('CIWS_URL') or define('CIWS_URL', untrailingslashit(plugin_dir_url(__FILE__)));
-            defined('CIWS_VERSION') or define('CIWS_VERSION', '1.0.1');
+            defined('CIWS_VERSION') or define('CIWS_VERSION', '1.0.4');
             defined('CIWS_IMG_DIR') or define('CIWS_IMG_DIR', plugin_dir_url(__FILE__) . 'images');
             defined('CIWS_CSS_DIR') or define('CIWS_CSS_DIR', untrailingslashit(plugin_dir_url(__FILE__)) . '/assets/css'); // plugin's CSS directory URL
             defined('CIWS_TABLE') or define('CIWS_TABLE', $wpdb->prefix . 'ciws_whatsapp_details');

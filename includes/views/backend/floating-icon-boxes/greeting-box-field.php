@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') or die('No script kiddies please!!');
 $greeting_header_text = (!empty($ciws_floating_settings['layout']['greeting_header_text'])) ? esc_attr($ciws_floating_settings['layout']['greeting_header_text']) : 'Start a Conversation';
 $greeting_button_text = (!empty($ciws_floating_settings['layout']['greeting_button_text'])) ? esc_attr($ciws_floating_settings['layout']['greeting_button_text']) : 'Whatsapp';
 $greeting_message_text = (!empty($ciws_floating_settings['layout']['greeting_message_text'])) ? esc_attr($ciws_floating_settings['layout']['greeting_message_text']) : '';

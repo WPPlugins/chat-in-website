@@ -28,7 +28,7 @@ $box_status = (!empty($ciws_floating_settings['layout']['box_status'])) ? $ciws_
     </div>
 
     <div
-        class="ciws-field-wrap ciws-single-account <?php echo ($box_status == 'none' || $box_status == 'greeting' ) ? '' : esc_attr("ciws-field-hide"); ?>">
+        class="ciws-field-wrap ciws-single-account <?php echo ($box_status == 'none' || $box_status == 'greeting') ? '' : esc_attr("ciws-field-hide"); ?>">
         <label>
             <?php esc_html_e('Select Account', 'chat-in-website'); ?>
         </label>
@@ -44,16 +44,16 @@ $box_status = (!empty($ciws_floating_settings['layout']['box_status'])) ? $ciws_
                     foreach ($account_rows as $account_row) {
                         $ciws_account_details = maybe_unserialize($account_row->ciws_account_details);
                 ?>
-                <option value="<?php echo esc_attr($account_row->account_id); ?>"
-                    <?php echo selected($selected_account, $account_row->account_id); ?>>
-                    <?php echo esc_html($account_row->account_name); ?>
-                </option>
-                <?php }
+                        <option value="<?php echo esc_attr($account_row->account_id); ?>"
+                            <?php echo selected($selected_account, $account_row->account_id); ?>>
+                            <?php echo esc_html($account_row->account_name); ?>
+                        </option>
+                    <?php }
                 } else { ?>
 
-                <option value="">
-                    <?php echo esc_html_e("No accounts added yet", 'chat-in-website'); ?>
-                </option>
+                    <option value="">
+                        <?php echo esc_html_e("No accounts added yet", 'chat-in-website'); ?>
+                    </option>
                 <?php } ?>
             </select>
 
@@ -78,10 +78,10 @@ $box_status = (!empty($ciws_floating_settings['layout']['box_status'])) ? $ciws_
                     $account_row = $wpdb->get_row($wpdb->prepare("select * from %i where account_id = %d", CIWS_TABLE, $acc_id));
                     if (!empty($account_row)) {
                 ?>
-                <li class="ciws-selected-account-item" data-id="<?php echo esc_attr($account_row->account_id); ?>">
-                    <?php echo esc_html($account_row->account_name); ?>
-                    <button class="ciws-remove-account"><?php echo esc_html_e("", 'chat-in-website'); ?><span class="dashicons dashicons-trash"></span></button>
-                </li>
+                        <li class="ciws-selected-account-item" data-id="<?php echo esc_attr($account_row->account_id); ?>">
+                            <?php echo esc_html($account_row->account_name); ?>
+                            <button class="ciws-remove-account"><span class="dashicons dashicons-trash"></span></button>
+                        </li>
                 <?php }
                 }
                 ?>
@@ -93,9 +93,7 @@ $box_status = (!empty($ciws_floating_settings['layout']['box_status'])) ? $ciws_
         <!-- Hidden input field -->
         <input type="hidden" name="ciws_floating_settings[select_account][ciws_floating_account_ids]"
             id="ciws-selected-accounts-input" value="<?php echo esc_attr($selected_accounts); ?>">
-        <script>
-        
-        </script>
+
 
 
     </div>

@@ -75,9 +75,9 @@ include('ciws-url-link.php');
 
                             </div>
                         </div>
-                         <div class="ciws-close-btn ciws-gretting-close"><img data-logo=""
-                                    src="<?php echo CIWS_IMG_DIR . '/ciws-close.svg'; ?>" class="ciws-close-svg" />
-                            </div>
+                        <div class="ciws-close-btn ciws-gretting-close"><img data-logo=""
+                                src="<?php echo esc_url(CIWS_IMG_DIR . '/ciws-close.svg'); ?>" class="ciws-close-svg" />
+                        </div>
                     </div> <!-- End of .ciws-greeting-header-wrap -->
                     <div class="ciws-body-form-wrap">
                         <div class="ciws-greeting-main-body-wrap">
@@ -101,17 +101,17 @@ include('ciws-url-link.php');
                             </div>
                         </div>
 
-                        
+
                     </div>
- 
+
 
                     <div class="ciws-greeting-cta-wrap">
                         <div class="ciws-greeting-cta-btn">
                             <div class="ciws-button-wrapper">
                                 <div class="ciws-button" <?php echo ($customize == 1) ? 'style="background:' . esc_attr($floating_button_fill_color) . ';"' : ''; ?>>
-                                    <a href="<?php echo esc_url($wh_url); ?>" data-form="ciws-form" class="ciws-btn-content-wrap ciws-computer-url" >
+                                    <a href="<?php echo esc_url($wh_url); ?>" data-form="ciws-form" class="ciws-btn-content-wrap ciws-computer-url">
                                         <div class="ciws-icon-wrap">
-                                            <img decoding="async" src="<?php echo esc_url(CIWS_IMG_DIR . '/'.$icon_img.'.svg'); ?>" alt="">
+                                            <img decoding="async" src="<?php echo esc_url(CIWS_IMG_DIR . '/' . $icon_img . '.svg'); ?>" alt="">
                                         </div>
                                         <div class="ciws-btn-info-wrap">
                                             <div class="ciws-btn-info">
@@ -136,7 +136,7 @@ include('ciws-url-link.php');
 
             <a class="ciws-floating-btn-content-wrap ciws-floating-box">
                 <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color" <?php echo ($customize == 1) ? 'style="background-color:' . esc_attr($floating_button_fill_color) . ';"' : ''; ?>>
-                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/'.$icon_img.'.svg'); ?>" alt="">
+                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/' . $icon_img . '.svg'); ?>" alt="">
                 </div>
 
                 <div class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color" <?php echo ($customize == 1) ? 'style="background-color:' . esc_attr($floating_button_fill_color) . ';"' : ''; ?>>
@@ -144,33 +144,33 @@ include('ciws-url-link.php');
                         <?php echo esc_html($button_head); ?>
                     </div>
                 </div>
-               
+
             </a>
 
         <?php } else { ?>
 
             <a href="<?php echo esc_url($wh_url); ?>" target="<?php echo esc_attr(($url_open_tab == 1) ? '_blank' : ''); ?>" class="ciws-floating-btn-content-wrap ciws-floating-computer-url ciws-box-desktop">
                 <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color" style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
-                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/'.$icon_img.'.svg'); ?>" alt="chat-in-wp-pro">
+                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/' . $icon_img . '.svg'); ?>" alt="chat-in-website">
                 </div>
                 <div class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color" style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
                     <div class="ciws-floating-btn-title ciws-floating-btn-info-attr" style="color:<?php echo esc_attr($button_text_color); ?>">
                         <?php echo esc_html($button_head); ?>
                     </div>
                 </div>
-               
+
             </a>
 
             <a href="<?php echo esc_url($mob_wh_url); ?>" target="<?php echo esc_attr(($url_open_tab == 1) ? '_blank' : ''); ?>" class="ciws-floating-btn-content-wrap ciws-floating-mobile-url ciws-box-mobile">
                 <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color" style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
-                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/'.$icon_img.'.svg'); ?>" alt="chat-in-wp-pro">
+                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/' . $icon_img . '.svg'); ?>" alt="chat-in-website">
                 </div>
                 <div class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color" style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
                     <div class="ciws-floating-btn-title ciws-floating-btn-info-attr" style="color:<?php echo esc_attr($button_text_color); ?>">
                         <?php echo esc_html($button_head); ?>
                     </div>
                 </div>
-               
+
             </a>
 
         <?php } ?>
