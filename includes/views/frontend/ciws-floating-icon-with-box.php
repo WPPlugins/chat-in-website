@@ -21,7 +21,12 @@ $url_for_desktop = (!empty($ciws_main_settings['url']['url_for_desktop'])) ? $ci
 $url_for_mobile = (!empty($ciws_main_settings['url']['url_for_mobile'])) ? $ciws_main_settings['url']['url_for_mobile'] : 'api';
 $default_text = (!empty($account_details['account']['default_msg'])) ? $account_details['account']['default_msg'] : '';
 $account_number = !empty($account_details['account']['account_number']) ? $account_details['account']['account_number'] : '';
-$icon_img = (!empty($ciws_floating_settings['layout']['icon_img'])) ? esc_attr($ciws_floating_settings['layout']['icon_img']) : 'ciws-whatsapp';
+$icon_slug = !empty($ciws_floating_settings['layout']['icon_img']) 
+    ? esc_attr($ciws_floating_settings['layout']['icon_img']) 
+    : 'ciws-whatsapp';
+
+// Construct the image URL
+$icon_url = esc_url(CIWS_IMG_DIR . '/' . $icon_slug . '.svg');
 
 $box_status = (!empty($ciws_floating_settings['layout']['box_status'])) ? $ciws_floating_settings['layout']['box_status'] : 'none';
 
@@ -243,7 +248,7 @@ $selected_accounts = (!empty($ciws_floating_settings['select_account']['ciws_flo
                         <?php } else { ?>
                             <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color">
                             <?php } ?>
-                            <img src="<?php echo esc_url(CIWS_IMG_DIR . '/ciws-whatsapp.svg'); ?>" alt="">
+                           <img src="<?php echo $icon_url; ?>" alt="chat-in-website">
                             </div>
                             <?php
                             if ($customize == 1) { ?>
@@ -274,7 +279,7 @@ $selected_accounts = (!empty($ciws_floating_settings['select_account']['ciws_flo
                 class="ciws-floating-btn-content-wrap ciws-floating-computer-url ">
                 <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color"
                     style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
-                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/ciws-whatsapp.svg'); ?>" alt="chat-in-website">
+                    <img src="<?php echo $icon_url; ?>" alt="chat-in-website">
                 </div>
                 <div class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color"
                     style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
@@ -290,7 +295,7 @@ $selected_accounts = (!empty($ciws_floating_settings['select_account']['ciws_flo
                 class="ciws-floating-btn-content-wrap ciws-floating-mobile-url">
                 <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color"
                     style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
-                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/ciws-whatsapp.svg'); ?>" alt="chat-in-website">
+                    <img src="<?php echo $icon_url; ?>" alt="chat-in-website">
                 </div>
                 <div class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color"
                     style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">

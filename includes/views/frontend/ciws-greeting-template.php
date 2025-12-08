@@ -28,9 +28,12 @@ $account_number = !empty($account_details['account']['account_number']) ? $accou
 $profile_photo = !empty($account_details['account']['profile_photo']) ? $account_details['account']['profile_photo'] : '';
 $box_status = (!empty($ciws_floating_settings['layout']['box_status'])) ? $ciws_floating_settings['layout']['box_status'] : 0;
 
+$icon_slug = !empty($ciws_floating_settings['layout']['icon_img']) 
+    ? esc_attr($ciws_floating_settings['layout']['icon_img']) 
+    : 'ciws-whatsapp';
 
-
-$icon_img = (!empty($ciws_floating_settings['layout']['icon_img'])) ? esc_attr($ciws_floating_settings['layout']['icon_img']) : 'ciws-whatsapp';
+// Construct the image URL
+$icon_url = esc_url(CIWS_IMG_DIR . '/' . $icon_slug . '.svg');
 
 include('ciws-url-link.php');
 
@@ -111,7 +114,8 @@ include('ciws-url-link.php');
                                 <div class="ciws-button" <?php echo ($customize == 1) ? 'style="background:' . esc_attr($floating_button_fill_color) . ';"' : ''; ?>>
                                     <a href="<?php echo esc_url($wh_url); ?>" data-form="ciws-form" class="ciws-btn-content-wrap ciws-computer-url">
                                         <div class="ciws-icon-wrap">
-                                            <img decoding="async" src="<?php echo esc_url(CIWS_IMG_DIR . '/' . $icon_img . '.svg'); ?>" alt="">
+                                           
+                                            <img decoding="async" src="<?php echo $icon_url; ?>" alt="chat-in-website">
                                         </div>
                                         <div class="ciws-btn-info-wrap">
                                             <div class="ciws-btn-info">
@@ -136,7 +140,7 @@ include('ciws-url-link.php');
 
             <a class="ciws-floating-btn-content-wrap ciws-floating-box">
                 <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color" <?php echo ($customize == 1) ? 'style="background-color:' . esc_attr($floating_button_fill_color) . ';"' : ''; ?>>
-                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/' . $icon_img . '.svg'); ?>" alt="">
+                    <img src="<?php echo $icon_url; ?>" alt="chat-in-website">
                 </div>
 
                 <div class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color" <?php echo ($customize == 1) ? 'style="background-color:' . esc_attr($floating_button_fill_color) . ';"' : ''; ?>>
@@ -151,7 +155,7 @@ include('ciws-url-link.php');
 
             <a href="<?php echo esc_url($wh_url); ?>" target="<?php echo esc_attr(($url_open_tab == 1) ? '_blank' : ''); ?>" class="ciws-floating-btn-content-wrap ciws-floating-computer-url ciws-box-desktop">
                 <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color" style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
-                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/' . $icon_img . '.svg'); ?>" alt="chat-in-website">
+                  <img src="<?php echo $icon_url; ?>" alt="chat-in-website">
                 </div>
                 <div class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color" style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
                     <div class="ciws-floating-btn-title ciws-floating-btn-info-attr" style="color:<?php echo esc_attr($button_text_color); ?>">
@@ -163,7 +167,7 @@ include('ciws-url-link.php');
 
             <a href="<?php echo esc_url($mob_wh_url); ?>" target="<?php echo esc_attr(($url_open_tab == 1) ? '_blank' : ''); ?>" class="ciws-floating-btn-content-wrap ciws-floating-mobile-url ciws-box-mobile">
                 <div class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color" style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
-                    <img src="<?php echo esc_url(CIWS_IMG_DIR . '/' . $icon_img . '.svg'); ?>" alt="chat-in-website">
+                  <img src="<?php echo $icon_url; ?>" alt="chat-in-website">
                 </div>
                 <div class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color" style="background-color: <?php echo esc_attr($floating_button_fill_color); ?>">
                     <div class="ciws-floating-btn-title ciws-floating-btn-info-attr" style="color:<?php echo esc_attr($button_text_color); ?>">

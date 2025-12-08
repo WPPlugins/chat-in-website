@@ -4,13 +4,13 @@ defined('ABSPATH') or die('No script kiddies please!!');
  * Plugin Name:       Chat in Website
  * Plugin URI:        https://wpshuffle.com/wordpress-plugins/
  * Description:       Chat in Website is your ultimate WordPress plugin to engage users with dynamic chat and quick interaction options to Whatsapp.
- * Version:           1.0.5
+ * Version:           1.0.6
  * Requires at least: 6.2
  * Requires PHP:      7.2
  * Author:            WP Shuffle
  * Author URI:        https://wpshuffle.com
  * License:           GPLv2 or later
- * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+ * License URI:       https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain:       chat-in-website
  * Domain Path:       /languages
  */
