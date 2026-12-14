@@ -2,9 +2,9 @@
 Contributors: wpshuffle
 Tags: whatsapp chat, whatsapp button, whatsapp plugin, floating whatsapp
 Requires at least: 6.2
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,6 +118,9 @@ Yes, the plugin is fully responsive and works on all screen sizes and major brow
 Yes, you can easily customize the color scheme to match your website design.
 
 == Changelog ==
+= 1.0.7 = 
+* Backend layout issue fixes
+
 = 1.0.6 = 
 * Dynamic Icon issue fixed
 
