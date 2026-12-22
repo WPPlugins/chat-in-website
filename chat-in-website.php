@@ -3,8 +3,8 @@ defined('ABSPATH') or die('No script kiddies please!!');
 /**
  * Plugin Name:       Chat in Website
  * Plugin URI:        https://wpshuffle.com/wordpress-plugins/
- * Description:       Chat in Website is your ultimate WordPress plugin to engage users with dynamic chat and quick interaction options to Whatsapp.
- * Version:           1.0.7
+ * Description:       Add a floating WhatsApp button, let visitors choose a team member, or answer WooCommerce product questions. Unlimited numbers included.
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.2
  * Author:            WP Shuffle
@@ -27,7 +27,7 @@ if (!class_exists('CIWS_Main')) {
             global $wpdb;
             defined('CIWS_PATH') or define('CIWS_PATH', untrailingslashit(plugin_dir_path(__FILE__)));
             defined('CIWS_URL') or define('CIWS_URL', untrailingslashit(plugin_dir_url(__FILE__)));
-            defined('CIWS_VERSION') or define('CIWS_VERSION', '1.0.7');
+            defined('CIWS_VERSION') or define('CIWS_VERSION', '1.1.0');
             defined('CIWS_IMG_DIR') or define('CIWS_IMG_DIR', plugin_dir_url(__FILE__) . 'images');
             defined('CIWS_CSS_DIR') or define('CIWS_CSS_DIR', untrailingslashit(plugin_dir_url(__FILE__)) . '/assets/css'); // plugin's CSS directory URL
             defined('CIWS_TABLE') or define('CIWS_TABLE', $wpdb->prefix . 'ciws_whatsapp_details');
@@ -37,12 +37,16 @@ if (!class_exists('CIWS_Main')) {
 
             include(CIWS_PATH . '/includes/classes/admin/class-ciws-library.php');
             include(CIWS_PATH . '/includes/classes/admin/class-ciws-admin.php');
+            if (is_admin()) {
+                include CIWS_PATH . '/includes/classes/admin/class-ciws-setup.php';
+            }
             include(CIWS_PATH . '/includes/classes/admin/class-ciws-crud.php');
             include(CIWS_PATH . '/includes/classes/admin/class-ciws-account-ajax.php');
             include(CIWS_PATH . '/includes/classes/class-ciws-floating-icon.php');
             include(CIWS_PATH . '/includes/classes/class-ciws-enqueue.php');
             include(CIWS_PATH . '/includes/classes/class-ciws-shortcode.php');
             include(CIWS_PATH . '/includes/classes/class-ciws-api.php');
+            include(CIWS_PATH . '/includes/classes/class-ciws-block.php');
         }
         function ciws_initialize_woocommerce_integration() {
             include(CIWS_PATH . '/includes/classes/class-ciws-woocommerce.php');

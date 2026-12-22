@@ -1,11 +1,12 @@
-<?php defined('ABSPATH') or die('No script kiddies please!!'); ?>
+<?php defined('ABSPATH') || exit;
+$ciws_page_title = __('Add account', 'chat-in-website');
+?>
 
-<div class="wrap ciws-wrap">
+<div class="wrap ciws-wrap ciws-form-page">
 
-    <?php include(CIWS_PATH . '/includes/views/backend/account-boxes/account-header.php'); ?>
-    <!-- End of header section -->
+    <?php include CIWS_PATH . '/includes/views/backend/account-boxes/account-header.php'; ?>
     <?php
-    if (!empty($_GET['message']) && $_GET['message'] == 1) {
+    if (1 === CIWS_Library::query_id('message')) {
         ?>
         <div class="notice notice-info is-dismissible inline">
             <p>
@@ -26,18 +27,10 @@
             include(CIWS_PATH . '/includes/views/backend/account-boxes/account-general-settings.php');
             
             include(CIWS_PATH . '/includes/views/backend/account-boxes/account-shortcode-settings.php');
-            
-            
-            ?>
-            <div class="ciws-field-wrap">
 
-                <div class="ciws-field-wrap  ciws-settings-action">
-                    <label></label>
-                    <div class="ciws-field">
-                        <input type="submit" class="button-primary"
-                            value="<?php esc_html_e('Save account', 'chat-in-website'); ?>" />
-                    </div>
-                </div>
+            ?>
+            <div class="ciws-settings-action">
+                <button type="submit" class="button button-primary"><?php esc_html_e('Save account', 'chat-in-website'); ?></button>
             </div>
         </form>
 

@@ -1,9 +1,10 @@
 const { registerBlockType } = wp.blocks;
 const { createElement, Fragment, useState, useEffect } = wp.element;
-const { InspectorControls } = wp.blockEditor || wp.editor; // For backward compatibility
+const { InspectorControls, useBlockProps } = wp.blockEditor;
 const { PanelBody, SelectControl, TextControl, ToggleControl, ColorPalette } = wp.components;
 
-registerBlockType('ciwp/whatsapp-icon', {
+const ciwsWhatsAppBlock = {
+    apiVersion: 3,
     title: 'CIWS WhatsApp Icon',
     icon: 'whatsapp',
     category: 'widgets',
@@ -11,9 +12,12 @@ registerBlockType('ciwp/whatsapp-icon', {
         accountName: { type: 'string', default: 'John Doe' },
         buttonLabel: { type: 'string', default: 'Chat with us!' },
         desktopURLType: { type: 'string', default: 'web' },
-        mobileURLType: { type: 'string', default: 'web' },
+        mobileURLType: { type: 'string', default: 'api' },
         template: { type: 'string', default: 'ciws-template-1' },
         openInNewTab: { type: 'boolean', default: true },
+        // Some WordPress releases add rel="noopener" when writing post content.
+        // Read the saved attribute so both original and filtered anchors validate.
+        savedRel: { type: 'string', source: 'attribute', selector: 'a.ciws-btn-content-wrap', attribute: 'rel' },
         customClass: { type: 'string', default: '' },
         accountId: { type: 'string', default: '' },
         buttonFillColor: { type: 'string', default: '#5bd26d' },
@@ -24,29 +28,42 @@ registerBlockType('ciwp/whatsapp-icon', {
 
     edit: (props) => {
         const { attributes, setAttributes } = props;
+        const wrapperProps = useBlockProps({
+            className: `ciws-button-wrapper ${attributes.template} ${attributes.customClass}`,
+        });
+        // Keep the saved default intact for 1.0.7 validation. Mirror the public contrast correction.
+        const fill = attributes.buttonFillColor === '#5bd26d' && attributes.buttonTextColor === '#ffffff'
+            ? '#087847' : attributes.buttonFillColor;
         const [accounts, setAccounts] = useState([]);
         const [isLoading, setIsLoading] = useState(true);
+        const offline = accounts.some(account =>
+            String(account.id) === attributes.accountId && account.online === false
+        );
 
         useEffect(() => {
-            wp.apiRequest({ path: '/ciws/v1/accounts' }).then((data) => {
+            wp.apiFetch({ path: '/ciws/v1/accounts' }).then((data) => {
                 setAccounts(data);
                 setIsLoading(false);
-            }).catch((error) => {
-                console.error('Error fetching accounts:', error);
+            }).catch(() => {
+                // Authors without account access can still enter a number manually.
                 setIsLoading(false);
             });
         }, []);
 
+        // 1.0.7 stored the account number here and rendered it as an API link.
+        const desktopMode = attributes.desktopURLType === 'web' ? 'web' : 'api';
         const handleAccountChange = (accountId) => {
-            const selectedAccount = accounts.find(account => account.id === accountId);
+            const selectedAccount = accounts.find(account => String(account.id) === accountId);
             if (selectedAccount) {
                 setAttributes({
-                    accountId: selectedAccount.id,
+                    accountId,
                     accountName: selectedAccount.name,
                     phoneNumber: selectedAccount.number,
                     defaultMessage: selectedAccount.default_msg,
-                    desktopURLType: selectedAccount.number,
+                    desktopURLType: desktopMode,
                 });
+            } else if (!accountId) {
+                setAttributes({ accountId: '', phoneNumber: '', accountName: '' });
             }
         };
 
@@ -79,7 +96,7 @@ registerBlockType('ciwp/whatsapp-icon', {
                     }),
                     createElement(SelectControl, {
                         label: 'Desktop URL Type',
-                        value: attributes.desktopURLType,
+                        value: desktopMode,
                         options: [
                             { label: 'Web WhatsApp', value: 'web' },
                             { label: 'API (Desktop App)', value: 'api' },
@@ -112,6 +129,7 @@ registerBlockType('ciwp/whatsapp-icon', {
                     }),
                     createElement(TextControl, {
                         label: 'Default Message',
+                        help: ciwsData.messageHelp,
                         value: attributes.defaultMessage,
                         onChange: (value) => setAttributes({ defaultMessage: value }),
                     })
@@ -121,7 +139,7 @@ registerBlockType('ciwp/whatsapp-icon', {
                     { title: 'Color Customization', initialOpen: false },
                     createElement('p', {}, 'Button Fill Color'),
                     createElement(ColorPalette, {
-                        value: attributes.buttonFillColor,
+                            value: fill,
                         onChange: (value) => setAttributes({ buttonFillColor: value }),
                     }),
                     createElement('p', {}, 'Button Text Color'),
@@ -147,21 +165,16 @@ registerBlockType('ciwp/whatsapp-icon', {
             ),
             createElement(
                 'div',
-                {
-                    className: `ciws-button-wrapper ${attributes.template} ${attributes.customClass}`,
-                },
-                createElement(
+                wrapperProps,
+                offline ? createElement('span', { className: 'ciws-unavailable' },
+                    attributes.accountName + ' — ' + ciwsData.offline
+                ) : createElement(
                     'div',
-                    { className: 'ciws-button', style: { backgroundColor: attributes.buttonFillColor } },
+                    { className: 'ciws-button', style: { backgroundColor: fill } },
                     createElement(
                         'a',
                         {
-                            href:
-                                attributes.desktopURLType === 'web'
-                                    ? `https://web.whatsapp.com/send?phone=${attributes.phoneNumber}&text=${encodeURIComponent(attributes.defaultMessage)}`
-                                    : `https://api.whatsapp.com/send?phone=${attributes.phoneNumber}&text=${encodeURIComponent(attributes.defaultMessage)}`,
-                            target: attributes.openInNewTab ? '_blank' : '',
-                            className: 'ciws-btn-content-wrap ciws-computer-url',
+                            className: 'ciws-btn-content-wrap',
                             style: { color: attributes.buttonTextColor },
                         },
                         createElement(
@@ -198,14 +211,15 @@ registerBlockType('ciwp/whatsapp-icon', {
         );
     },
 
+    // Preserve 1.0.7 markup for validation. CIWS_Block supplies responsive links at render time.
     save: (props) => {
         const { attributes } = props;
 
         return createElement(
             'div',
-            {
+            useBlockProps.save({
                 className: `ciws-button-wrapper ${attributes.template} ${attributes.customClass}`,
-            },
+            }),
             createElement(
                 'div',
                 { className: 'ciws-button', style: { backgroundColor: attributes.buttonFillColor } },
@@ -216,6 +230,7 @@ registerBlockType('ciwp/whatsapp-icon', {
                             ? `https://web.whatsapp.com/send?phone=${attributes.phoneNumber}&text=${encodeURIComponent(attributes.defaultMessage)}`
                             : `https://api.whatsapp.com/send?phone=${attributes.phoneNumber}&text=${encodeURIComponent(attributes.defaultMessage)}`,
                         target: attributes.openInNewTab ? '_blank' : '',
+                        rel: attributes.openInNewTab ? attributes.savedRel : undefined,
                         className: 'ciws-btn-content-wrap ciws-computer-url',
                         style: { color: attributes.buttonTextColor },
                     },
@@ -251,4 +266,15 @@ registerBlockType('ciwp/whatsapp-icon', {
             )
         );
     },
+};
+
+registerBlockType('ciwp/whatsapp-icon', {
+    ...ciwsWhatsAppBlock,
+    // Some legacy saves predate the editor's generated wp-block-* class.
+    // Validate the original button, then let the next save add that class.
+    deprecated: [{
+        attributes: ciwsWhatsAppBlock.attributes,
+        supports: { className: false },
+        save: ciwsWhatsAppBlock.save,
+    }],
 });

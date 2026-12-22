@@ -1,62 +1,54 @@
 <?php
 defined('ABSPATH') or die('No script kiddies please!!');
-$selected_menu_templates = (!empty($ciws_account_settings['shortcode']['shortcode_template'])) ? esc_attr($ciws_account_settings['shortcode']['shortcode_template']) : 'ciws-template-1';
-$button_fill_color = (!empty($ciws_account_settings['shortcode']['button_fill_color'])) ? esc_attr($ciws_account_settings['shortcode']['button_fill_color']) : '#5bd26d';
-$button_text_color = (!empty($ciws_account_settings['shortcode']['button_title_color'])) ? esc_attr($ciws_account_settings['shortcode']['button_title_color']) : '#ffffff';
-$ac_id = (!empty($account_id)) ? $account_id : '';
-$ciws_shortcode = '[ciws id=' . $ac_id . ']';
-$shortcode_customize = (!empty($ciws_account_settings['shortcode']['shortcode_customize_status'])) ? $ciws_account_settings['shortcode']['shortcode_customize_status'] : 0;
-if ($shortcode_customize != 1) {
-    $button_fill_color = '#5bd26d';
-    $button_text_color = '#ffffff';
-}
+$ciws_selected_menu_templates = (!empty($ciws_account_settings['shortcode']['shortcode_template'])) ? esc_attr($ciws_account_settings['shortcode']['shortcode_template']) : 'ciws-template-1';
+$ciws_ac_id = (!empty($account_id)) ? $account_id : '';
+$ciws_shortcode = '[ciws id="' . $ciws_ac_id . '"]';
+$ciws_shortcode_customize = (!empty($ciws_account_settings['shortcode']['shortcode_customize_status'])) ? $ciws_account_settings['shortcode']['shortcode_customize_status'] : 0;
 
-$button_fill_color1 = (!empty($ciws_account_settings['shortcode']['button_fill_color'])) ? esc_attr($ciws_account_settings['shortcode']['button_fill_color']) : '#5bd26d';
-$button_text_color1 = (!empty($ciws_account_settings['shortcode']['button_title_color'])) ? esc_attr($ciws_account_settings['shortcode']['button_title_color']) : '#ffffff';
 
 
 ?>
-<div class="ciws-settings-section" data-settings-ref="shortcode" style="display:none;">
+<div class="ciws-settings-section" id="ciws-panel-shortcode" role="tabpanel" aria-labelledby="ciws-tab-shortcode" data-settings-ref="shortcode" style="display:none;">
 
-    <div class="ciws-setting-flex">
-        <div class="ciws-setting-left">
+    <div class="ciws-form-preview-layout">
+        <div class="ciws-form-controls">
             <?php
-            if (!empty($ac_id)) { ?>
+            if (!empty($ciws_ac_id)) { ?>
             <div class="ciws-field-wrap">
-                <label>
+                <label for="ciws-shortcode">
                     <?php esc_html_e('Shortcode', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ciws-checkbox-toggle">
-                    <input name="ciws_settings[shortcode][short_code]" type="text"
-                        value="<?php echo esc_attr($ciws_shortcode); ?>" required="required" readonly />
+                    <input id="ciws-shortcode" name="ciws_settings[shortcode][short_code]" type="text"
+                        value="<?php echo esc_attr($ciws_shortcode); ?>" readonly />
                 </div>
             </div>
             <?php } ?>
             <div class="ciws-field-wrap">
-                <label>
-                    <?php esc_html_e('Button Heading', 'chat-in-website'); ?>
+                <label for="ciws-shortcode-heading">
+                    <?php esc_html_e('Button label', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ciws-checkbox-toggle">
-                    <input name="ciws_settings[shortcode][button_heading]" type="text"
-                        value="<?php echo (!empty($ciws_account_settings['shortcode']['button_heading'])) ? esc_attr($ciws_account_settings['shortcode']['button_heading']) : 'Need Helps? Chat with us'; ?>"
-                        class="shortcode-button-heading" required="required" />
+                    <input id="ciws-shortcode-heading" name="ciws_settings[shortcode][button_heading]" type="text"
+                        value="<?php echo (!empty($ciws_account_settings['shortcode']['button_heading'])) ? esc_attr($ciws_account_settings['shortcode']['button_heading']) : ''; ?>"
+                        class="shortcode-button-heading" placeholder="<?php esc_attr_e('Need Help? Chat with us', 'chat-in-website'); ?>" />
                 </div>
             </div>
 
             <div class="ciws-field-wrap">
-                <label>
-                    <?php esc_html_e('Shortcode Templates', 'chat-in-website'); ?>
+                <label for="ciws-shortcode-template">
+                    <?php esc_html_e('Button style', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ciws-checkbox-toggle">
-                    <select name="ciws_settings[shortcode][shortcode_template]"
+                    <select id="ciws-shortcode-template" name="ciws_settings[shortcode][shortcode_template]"
                         class="ciws-template-dropdown ciws-select-option">
 
-                        <?php for ($i = 1; $i <= 3; $i++) {
+                        <?php for ($ciws_i = 1; $ciws_i <= 3; $ciws_i++) {
                             ?>
-                        <option value="ciws-template-<?php echo esc_attr($i); ?>"
-                            <?php echo selected($selected_menu_templates, 'ciws-template-' . $i); ?>>
+                        <option value="ciws-template-<?php echo esc_attr($ciws_i); ?>"
+                            <?php selected($ciws_selected_menu_templates, 'ciws-template-' . $ciws_i); ?>>
                             <?php esc_html_e('Template', 'chat-in-website'); ?>
-                            <?php echo esc_html($i); ?>
+                            <?php echo esc_html($ciws_i); ?>
                         </option>
                         <?php } ?>
                     </select>
@@ -64,23 +56,23 @@ $button_text_color1 = (!empty($ciws_account_settings['shortcode']['button_title_
                 </div>
             </div>
             <div class="ciws-field-wrap">
-                <label>
-                    <?php esc_html_e('Customize Status', 'chat-in-website'); ?>
+                <label for="ciws-shortcode-customize">
+                    <?php esc_html_e('Use custom colors', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ciws-checkbox-toggle">
-                    <input type="checkbox" class="ciws-shortcode-customize-status"
+                    <input id="ciws-shortcode-customize" type="checkbox" class="ciws-shortcode-customize-status"
                         name="ciws_settings[shortcode][shortcode_customize_status]" value="1"
-                        <?php checked($shortcode_customize, '1'); ?> />
-                    <label></label>
+                        <?php checked($ciws_shortcode_customize, '1'); ?> />
+                    <label for="ciws-shortcode-customize" aria-hidden="true"></label>
                 </div>
             </div>
             <div
-                class="ciws-field-wrap ciws-shortcode-customize-status-hide <?php echo ($shortcode_customize != 1) ? esc_attr("ciws-field-hide") : ''; ?>">
-                <label>
-                    <?php esc_html_e('Button Fill color', 'chat-in-website'); ?>
+                class="ciws-field-wrap ciws-shortcode-customize-status-hide <?php echo ($ciws_shortcode_customize != 1) ? esc_attr("ciws-field-hide") : ''; ?>">
+                <label for="ciws-shortcode-fill">
+                    <?php esc_html_e('Button background', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field">
-                    <input type="text" name="ciws_settings[shortcode][button_fill_color]"
+                    <input id="ciws-shortcode-fill" type="text" name="ciws_settings[shortcode][button_fill_color]"
                         class="ciws-form-field ciws-colorpicker ciws-button-fill"
                         value="<?php echo (!empty($ciws_account_settings['shortcode']['button_fill_color'])) ? esc_attr($ciws_account_settings['shortcode']['button_fill_color']) : ''; ?>" />
 
@@ -88,64 +80,31 @@ $button_text_color1 = (!empty($ciws_account_settings['shortcode']['button_title_
             </div>
 
             <div
-                class="ciws-field-wrap ciws-shortcode-customize-status-hide <?php echo ($shortcode_customize != 1) ? esc_attr("ciws-field-hide") : ''; ?>">
-                <label>
-                    <?php esc_html_e('Button Title color', 'chat-in-website'); ?>
+                class="ciws-field-wrap ciws-shortcode-customize-status-hide <?php echo ($ciws_shortcode_customize != 1) ? esc_attr("ciws-field-hide") : ''; ?>">
+                <label for="ciws-shortcode-color">
+                    <?php esc_html_e('Button text color', 'chat-in-website'); ?>
                 </label>
                 <div class="ciws-field ">
-                    <input type="text" name="ciws_settings[shortcode][button_title_color]"
+                    <input id="ciws-shortcode-color" type="text" name="ciws_settings[shortcode][button_title_color]"
                         class="ciws-form-field ciws-colorpicker ciws-button-text-color"
                         value="<?php echo (!empty($ciws_account_settings['shortcode']['button_title_color'])) ? esc_attr($ciws_account_settings['shortcode']['button_title_color']) : ''; ?>" />
 
                 </div>
             </div>
         </div>
-        <?php
-        $online_option = (!empty($account_details['account']['online'])) ? $account_details['account']['online'] : '1';
-        ?>
-        <div class="ciws-setting-right">
-            <h2><?php esc_html_e('Preview', 'chat-in-website'); ?></h2>
-            <div class="ciws-button-wrapper  ciws-preview-class <?php echo esc_attr($selected_menu_templates); ?>">
-                <div class="ciws-button ciws-shortcode-btn-fill"
-                    style="background:<?php echo esc_attr($button_fill_color); ?>;">
-                    <a href="" class="ciws-btn-content-wrap ciws-computer-url"
-                        style="color:<?php echo esc_attr($button_text_color); ?>;">
-                        <div class="ciws-icon-wrap">
-                            <img src="<?php echo esc_url(CIWS_IMG_DIR . '/ciws-whatsapp.svg'); ?>" alt="">
-                        </div>
-                        <div class="ciws-btn-info-wrap">
-                            <div class="ciws-btn-info">
-                                <div class="ciws-account-name">
-                                    <?php echo esc_html((!empty($account_name)) ? $account_name : ''); ?>
-                                </div>
-                                <div class="ciws-status"><span><span></div>
-                            </div>
-                            <div class="ciws-btn-title">
-                                <?php echo (!empty($account_details['shortcode']['button_heading'])) ? esc_attr($account_details['shortcode']['button_heading']) : 'Need Help? Chat with us'; ?>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="" class="ciws-btn-content-wrap ciws-mobile-url"
-                        style="color:<?php echo esc_attr($button_text_color); ?>;">
-                        <div class="ciws-icon-wrap">
-                            <img src="<?php echo esc_url(CIWS_IMG_DIR . '/ciws-whatsapp.svg'); ?>" alt="">
-                        </div>
-                        <div class="ciws-btn-info-wrap">
-                            <div class="ciws-btn-info">
-                                <div class="ciws-account-name">
-                                    <?php echo esc_html((!empty($account_name)) ? $account_name : ''); ?>
-                                </div>
-                                <div class="ciws-status"><span><span></div>
-                            </div>
-                            <div class="ciws-btn-title">
-                                <?php echo (!empty($account_details['shortcode']['button_heading'])) ? esc_html($account_details['shortcode']['button_heading']) : 'Need Help? Chat with us'; ?>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
+        <section class="ciws-preview-card" aria-labelledby="ciws-shortcode-preview-title">
+            <h2 id="ciws-shortcode-preview-title"><?php esc_html_e('Button preview', 'chat-in-website'); ?></h2>
+            <?php
+            $ciws_contact = array(
+                'name' => $account_name ?? '',
+                'shortcode' => $ciws_account_settings['shortcode'] ?? array(),
+                'links' => array(),
+            );
+            $ciws_preview = true;
+            $ciws_online = CIWS_Library::is_online($ciws_account_settings['account'] ?? array());
+            require CIWS_PATH . '/includes/views/frontend/ciws-inline-button.php';
+            ?>
+            <p class="ciws-preview-warning" role="status" hidden><?php esc_html_e('These colors may be hard to read. Choose a darker background or a higher-contrast text color.', 'chat-in-website'); ?></p>
+        </section>
     </div>
-
-
 </div>

@@ -1,59 +1,46 @@
 <?php
-defined('ABSPATH') or die('No script kiddies please!!');
-
-$ciws_main_settings = get_option('ciws_main_settings');
-
-$selected_floating_templates = (!empty($ciws_floating_settings['layout']['floating_template'])) ? esc_attr($ciws_floating_settings['layout']['floating_template']) : 'ciws-floating-template-1';
-$button_head = (!empty($ciws_floating_settings['layout']['button_heading'])) ? esc_attr($ciws_floating_settings['layout']['button_heading']) : 'Need Help? Chat with us';
-$floaing_position = (!empty($ciws_floating_settings['layout']['floating_position'])) ? esc_attr($ciws_floating_settings['layout']['floating_position']) : 'ciws-floating-right';
-
-$floating_button_fill_color = (!empty($ciws_floating_settings['layout']['button_fill_color'])) ? esc_attr($ciws_floating_settings['layout']['button_fill_color']) : '';
-$floating_button_title_color = (!empty($ciws_floating_settings['layout']['button_title_color'])) ? esc_attr($ciws_floating_settings['layout']['button_title_color']) : 'ciws-floating-right';
-
-$hide_desktop = (!empty($ciws_main_settings['display']['desktop'])) ? esc_attr('ciws-desktop-hide') : '';
-$hide_mobile = (!empty($ciws_main_settings['display']['mobile'])) ? esc_attr('ciws-mob-hide') : '';
-$url_open_tab = (!empty($ciws_main_settings['url']['open_in_new_tab'])) ? 1 : 0;
-$url_for_desktop = (!empty($ciws_main_settings['url']['url_for_desktop'])) ? $ciws_main_settings['url']['url_for_desktop'] : 'web';
-$url_for_mobile = (!empty($ciws_main_settings['url']['url_for_mobile'])) ? $ciws_main_settings['url']['url_for_mobile'] : 'api';
-$default_text = (!empty($account_details['account']['default_msg'])) ? $account_details['account']['default_msg'] : '';
-$account_number = !empty($account_details['account']['account_number']) ? $account_details['account']['account_number'] : '';
-$icon_slug = !empty($ciws_floating_settings['layout']['icon_img']) 
-    ? esc_attr($ciws_floating_settings['layout']['icon_img']) 
-    : 'ciws-whatsapp';
-
-// Construct the image URL
-$icon_url = esc_url(CIWS_IMG_DIR . '/' . $icon_slug . '.svg');
-    
-
-include('ciws-url-link.php');
-
+defined('ABSPATH') || exit;
+$ciws_panel = in_array($mode, array('floating', 'greeting'), true);
+if ($ciws_panel) {
+    $ciws_panel_id = wp_unique_id('ciws-chat-panel-');
+}
 ?>
-<div
-    class="ciws-floating-button-wrapper <?php echo esc_attr($floaing_position); ?> <?php echo esc_attr($selected_floating_templates); ?> <?php echo esc_attr($hide_desktop); ?> <?php echo esc_attr($hide_mobile); ?>">
+<div class="<?php echo esc_attr(implode(' ', $classes)); ?>">
     <div class="ciws-floating-button">
-        <a href="<?php echo esc_attr($wh_url); ?>" target="<?php echo esc_attr(($url_open_tab == 1) ? '_blank' : ''); ?>"
-            class="ciws-floating-btn-content-wrap ciws-floating-computer-url">
-            <div class="ciws-floating-icon-wrap">
-                <img src="<?php echo $icon_url; ?>" alt="chat-in-website">
-            </div>
-            <div class="ciws-floating-btn-info-wrap">
-                <div class="ciws-floating-btn-title"><?php echo esc_html($button_head); ?> </div>
-            </div>
-        </a>
-        <a href="<?php echo esc_attr($mob_wh_url); ?>" target="<?php echo esc_attr(($url_open_tab == 1) ? '_blank' : ''); ?>"
-            class="ciws-floating-btn-content-wrap ciws-floating-mobile-url">
-            <div class="ciws-floating-icon-wrap">
-                <img src="<?php echo $icon_url; ?>" alt="chat-in-website">
-            </div>
-            <div class="ciws-floating-btn-info-wrap">
-                <div class="ciws-floating-btn-title"><?php echo esc_html($button_head); ?> </div>
-            </div>
-        </a>
+        <?php
+        // A native disclosure button works with Enter and Space. Direct links stay links.
+        $ciws_actions = $ciws_panel || !empty($preview) ? array('panel' => '') : $contact['links'];
+        foreach ($ciws_actions as $ciws_device => $ciws_url) :
+            if ($ciws_panel) :
+                ?>
+                <button type="button" class="ciws-floating-btn-content-wrap ciws-floating-box"
+                        aria-expanded="false" aria-controls="<?php echo esc_attr($ciws_panel_id); ?>"
+                        aria-label="<?php echo esc_attr($heading); ?>">
+            <?php elseif (!empty($preview)) : ?>
+                <span class="ciws-floating-btn-content-wrap">
+            <?php else :
+                $ciws_action_class = 'desktop' === $ciws_device ? 'ciws-floating-computer-url' : 'ciws-floating-mobile-url';
+                ?>
+                <a class="ciws-floating-btn-content-wrap <?php echo esc_attr($ciws_action_class); ?>"
+                   aria-label="<?php echo esc_attr($heading); ?>" href="<?php echo esc_attr($ciws_url); ?>"
+                   <?php if ($new_tab) : ?>target="_blank" rel="noopener"<?php endif; ?>>
+            <?php endif; ?>
+                <span class="ciws-floating-icon-wrap ciws-floating-icon-attr ciws-btn-fill-color" style="<?php echo esc_attr($background); ?>">
+                    <img src="<?php echo esc_url($icon_url); ?>" alt="">
+                </span>
+                <span class="ciws-floating-btn-info-wrap ciws-floating-bg-attr ciws-btn-fill-color" style="<?php echo esc_attr($background); ?>">
+                    <span class="ciws-floating-btn-title ciws-floating-btn-info-attr" style="<?php echo esc_attr($foreground); ?>">
+                        <?php echo esc_html($heading); ?>
+                    </span>
+                </span>
+            <?php if ($ciws_panel) : ?></button><?php elseif (!empty($preview)) : ?></span><?php else : ?></a><?php endif; ?>
+        <?php endforeach; ?>
+        <?php
+        if ('floating' === $mode) {
+            include CIWS_PATH . '/includes/views/frontend/ciws-floating-icon-with-box.php';
+        } elseif ('greeting' === $mode) {
+            include CIWS_PATH . '/includes/views/frontend/ciws-greeting-template.php';
+        }
+        ?>
     </div>
 </div>
-<?php
-if (!empty($floating_button_fill_color)) {
-    wp_register_style('ciws-frontend-custom', false);
-    wp_enqueue_style('ciws-frontend-custom');
-}
-include(CIWS_PATH . '/includes/cores/ciws-customize.php');

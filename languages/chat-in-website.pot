@@ -1,217 +1,686 @@
-# Copyright (C) 2025 WP Shuffle
+# Copyright (C) 2026 WP Shuffle
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Chat in Website 1.0.0\n"
+"Project-Id-Version: Chat in Website 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chat-in-website\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-03-18T08:25:47+01:00\n"
+"POT-Creation-Date: 2026-12-22 18:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: chat-in-website\n"
 
-#. Plugin Name of the plugin
-#: F:\new-server\htdocs\jiri-lekali\wp-content\plugins\chat-in-website\chat-in-website.php
-#: includes/classes/admin/class-ciws-admin.php:13
-#: includes/classes/admin/class-ciws-admin.php:14
+#: chat-in-website.php includes/classes/admin/class-ciws-admin.php:10 includes/classes/admin/class-ciws-admin.php:11 includes/views/backend/account-boxes/ciws-page-identity.php:4
 msgid "Chat in Website"
 msgstr ""
 
-#. Plugin URI of the plugin
-#: F:\new-server\htdocs\jiri-lekali\wp-content\plugins\chat-in-website\chat-in-website.php
+#: chat-in-website.php
 msgid "https://wpshuffle.com/wordpress-plugins/"
 msgstr ""
 
-#. Description of the plugin
-#: F:\new-server\htdocs\jiri-lekali\wp-content\plugins\chat-in-website\chat-in-website.php
-msgid "Chat in Website is your ultimate WordPress plugin to engage users with dynamic chat and quick interaction options to Whatsapp."
+#: chat-in-website.php
+msgid "Add a floating WhatsApp button, let visitors choose a team member, or answer WooCommerce product questions. Unlimited numbers included."
 msgstr ""
 
-#. Author of the plugin
-#: F:\new-server\htdocs\jiri-lekali\wp-content\plugins\chat-in-website\chat-in-website.php
+#: chat-in-website.php
 msgid "WP Shuffle"
 msgstr ""
 
-#. Author URI of the plugin
-#: F:\new-server\htdocs\jiri-lekali\wp-content\plugins\chat-in-website\chat-in-website.php
+#: chat-in-website.php
 msgid "https://wpshuffle.com"
 msgstr ""
 
-#: includes/classes/admin/class-ciws-admin.php:23
-#: includes/classes/admin/class-ciws-admin.php:24
-#: includes/views/backend/account-boxes/account-header.php:14
-#: includes/views/backend/accounts/ciws-account-lists.php:19
-msgid "Account Lists"
+#: includes/classes/admin/class-ciws-account-ajax.php:16 includes/classes/admin/class-ciws-crud.php:136
+msgid "Permission denied."
 msgstr ""
 
-#: includes/classes/admin/class-ciws-admin.php:32
-#: includes/classes/admin/class-ciws-admin.php:33
-msgid "Add New Account"
+#: includes/classes/admin/class-ciws-admin.php:22 includes/classes/admin/class-ciws-admin.php:23 includes/views/backend/accounts/ciws-account-lists.php:4 includes/views/backend/floating-icon-boxes/floating-icon-nav.php:3
+msgid "Accounts"
 msgstr ""
 
-#: includes/classes/admin/class-ciws-admin.php:41
-#: includes/classes/admin/class-ciws-admin.php:42
-msgid "Floating Icon"
+#: includes/classes/admin/class-ciws-admin.php:31 includes/classes/admin/class-ciws-admin.php:32 includes/views/backend/accounts/ciws-account-lists.php:10 includes/views/backend/accounts/ciws-add-new-account.php:2
+msgid "Add account"
 msgstr ""
 
-#: includes/classes/admin/class-ciws-admin.php:50
-#: includes/classes/admin/class-ciws-admin.php:51
+#: includes/classes/admin/class-ciws-admin.php:40 includes/classes/admin/class-ciws-admin.php:41 includes/views/backend/floating-icons/ciws-floating-icon-settings.php:4
+msgid "Floating button"
+msgstr ""
+
+#: includes/classes/admin/class-ciws-admin.php:49 includes/classes/admin/class-ciws-admin.php:50 includes/views/backend/ciws-main-settings.php:3
 msgid "Settings"
 msgstr ""
 
-#. translators: %d is replaced with "account id"
-#: includes/classes/admin/class-ciws-admin.php:72
+#. translators: %d: Account ID.
+#: includes/classes/admin/class-ciws-admin.php:68
+#, php-format
 msgid "No account found with ID %d"
 msgstr ""
 
-#: includes/classes/admin/class-ciws-crud.php:78
-msgid "Something went wrong while saving the account!"
-msgstr ""
-
-#: includes/classes/admin/class-ciws-crud.php:79
-msgid "Error"
-msgstr ""
-
-#: includes/classes/admin/class-ciws-crud.php:84
+#: includes/classes/admin/class-ciws-crud.php:27
 msgid "Invalid request or session expired. Please try again."
 msgstr ""
 
-#: includes/classes/admin/class-ciws-crud.php:85
+#: includes/classes/admin/class-ciws-crud.php:28
 msgid "Permission Denied"
 msgstr ""
 
+#: includes/classes/admin/class-ciws-crud.php:36
+msgid "Error"
+msgstr ""
+
+#: includes/classes/admin/class-ciws-crud.php:63
+msgid "Enter an account name and a valid WhatsApp number with its country code."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-crud.php:105 includes/classes/admin/class-ciws-crud.php:125
+msgid "Something went wrong while saving the account!"
+msgstr ""
+
+#: includes/classes/admin/class-ciws-crud.php:120
+msgid "The selected account could not be found."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-crud.php:139
+msgid "The selected account could not be deleted."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:20 includes/classes/admin/class-ciws-setup.php:27 includes/views/backend/accounts/ciws-account-lists.php:11
+msgid "Quick setup"
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:26
+msgid "Set up a button"
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:42
+msgid "Only administrators can publish this button."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:65
+msgid "Choose an available account with a valid number."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:77
+msgid "Enable at least one device in Display Settings before publishing."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:86
+msgid "Chat with us"
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:89
+msgid "Select an available placement."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:96
+msgid "The button could not be saved. Check your settings and try again."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:119
+msgid "The previous settings could not be restored."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:147
+msgid "Publish a direct floating button for this account."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:149
+msgid "Replace the current team picker with a direct button for this account."
+msgstr ""
+
+#. translators: %s: Name of the account currently assigned to the greeting.
+#: includes/classes/admin/class-ciws-setup.php:153
+#, php-format
+msgid "Replace the %s greeting with a direct button for this account."
+msgstr ""
+
+#. translators: %s: Name of the account currently assigned to the floating button.
+#: includes/classes/admin/class-ciws-setup.php:155
+#, php-format
+msgid "Update the floating button currently assigned to %s."
+msgstr ""
+
+#. translators: %s: Name of the account currently assigned to the product inquiry button.
+#: includes/classes/admin/class-ciws-setup.php:159
+#, php-format
+msgid "Update the product button currently assigned to %s and place it after the product title."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:160
+msgid "Add the inquiry button after the product title."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:184
+msgid "Assigned to the floating button."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:184
+msgid "Included in the team picker."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:186
+msgid "This number is not assigned to the floating button."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:189
+msgid "Enabled on WooCommerce product pages."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:192
+msgid "Floating button hidden on mobile."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:193
+msgid "Floating button hidden on desktop."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:194
+msgid "Floating button hidden on archives."
+msgstr ""
+
+#: includes/classes/admin/class-ciws-setup.php:195
+msgid "Floating button hidden on the homepage."
+msgstr ""
+
+#: includes/classes/class-ciws-block.php:18 includes/classes/class-ciws-enqueue.php:134 includes/views/frontend/ciws-floating-icon-with-box.php:37 includes/views/frontend/ciws-inline-button.php:14
+msgid "Currently offline. Please try again later."
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:51
+msgid "Shortcode copied."
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:52
+msgid "Could not copy. Select the shortcode to copy it manually."
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:53
+msgid "Searching accounts…"
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:54
+msgid "Unable to load accounts. Try searching again."
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:55
+msgid "No matching accounts."
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:56
+msgid "Matching accounts are already selected."
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:57
+msgid "Account added."
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:58
+msgid "Account removed."
+msgstr ""
+
+#: includes/classes/class-ciws-enqueue.php:59
+msgid "Team order updated."
+msgstr ""
+
+#. Keep the {title} and {url} placeholders unchanged.
+#: includes/classes/class-ciws-enqueue.php:135
+msgid "Use {title} or {url} for the public page or product. Private pages use the site name and home URL."
+msgstr ""
+
+#: includes/classes/class-ciws-floating-icon.php:90 includes/views/backend/account-boxes/account-shortcode-settings.php:34 includes/views/backend/floating-icon-boxes/floating-layout-settings.php:7 includes/views/frontend/ciws-inline-button.php:6 includes/views/frontend/ciws-inline-button.php:12
+msgid "Need Help? Chat with us"
+msgstr ""
+
 #: includes/views/backend/account-boxes/account-general-settings.php:7
-#: includes/views/backend/accounts/ciws-account-lists.php:27
-msgid "Account Name"
+msgid "Account name"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-general-settings.php:15
-msgid "Account Number"
+#: includes/views/backend/account-boxes/account-general-settings.php:13
+msgid "Enter an account name."
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-general-settings.php:27
-msgid "Default Message"
+#: includes/views/backend/account-boxes/account-general-settings.php:18
+msgid "Profile photo"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-general-settings.php:39
-msgid "Always Online (Available)"
+#: includes/views/backend/account-boxes/account-general-settings.php:21
+msgid "Choose profile photo"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-header.php:10
-#: includes/views/backend/ciws-main-settings.php:65
-#: includes/views/backend/floating-icons/ciws-floating-icon-settings.php:43
-msgid "Save"
+#: includes/views/backend/account-boxes/account-general-settings.php:28
+msgid "Remove photo"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-nav.php:6
-msgid "Account Settings"
+#: includes/views/backend/account-boxes/account-general-settings.php:34
+msgid "WhatsApp number"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-nav.php:8
-msgid "Shortcode Button"
+#: includes/views/backend/account-boxes/account-general-settings.php:41
+msgid "Include the country code, for example +1 202 555 0123."
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-shortcode-settings.php:29
-#: includes/views/backend/accounts/ciws-account-lists.php:30
+#: includes/views/backend/account-boxes/account-general-settings.php:43
+msgid "Enter 5 to 15 digits including a country code that starts with a nonzero digit."
+msgstr ""
+
+#: includes/views/backend/account-boxes/account-general-settings.php:51
+msgid "Default message"
+msgstr ""
+
+#. Keep the {title} and {url} placeholders unchanged.
+#: includes/views/backend/account-boxes/account-general-settings.php:56
+msgid "Use {title} and {url} to include the public page or product in the draft."
+msgstr ""
+
+#: includes/views/backend/account-boxes/account-general-settings.php:65
+msgid "Available for chat"
+msgstr ""
+
+#: includes/views/backend/account-boxes/account-header.php:4
+msgid "All accounts"
+msgstr ""
+
+#: includes/views/backend/account-boxes/account-nav.php:3
+msgid "Account details"
+msgstr ""
+
+#: includes/views/backend/account-boxes/account-nav.php:3
+msgid "Shortcode button"
+msgstr ""
+
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:19 includes/views/backend/accounts/ciws-account-lists.php:33
 msgid "Shortcode"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-shortcode-settings.php:39
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:25
-msgid "Button Heading"
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:29 includes/views/backend/floating-icon-boxes/floating-layout-settings.php:21
+msgid "Button label"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-shortcode-settings.php:50
-msgid "Shortcode Templates"
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:40
+msgid "Button style"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-shortcode-settings.php:59
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:44
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:50 includes/views/backend/floating-icon-boxes/floating-layout-settings.php:40 includes/views/backend/floating-icon-boxes/floating-layout-settings.php:73
 msgid "Template"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-shortcode-settings.php:69
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:54
-msgid "Customize Status"
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:60 includes/views/backend/floating-icon-boxes/floating-layout-settings.php:110
+msgid "Use custom colors"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-shortcode-settings.php:80
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:63
-msgid "Button Fill color"
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:72 includes/views/backend/floating-icon-boxes/floating-layout-settings.php:119
+msgid "Button background"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-shortcode-settings.php:93
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:75
-msgid "Button Title color"
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:85 includes/views/backend/floating-icon-boxes/floating-layout-settings.php:131
+msgid "Button text color"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-shortcode-settings.php:107
-msgid "Preview"
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:96
+msgid "Button preview"
+msgstr ""
+
+#: includes/views/backend/account-boxes/account-shortcode-settings.php:107 includes/views/backend/floating-icons/ciws-floating-icon-settings.php:60
+msgid "These colors may be hard to read. Choose a darker background or a higher-contrast text color."
 msgstr ""
 
 #: includes/views/backend/account-boxes/account-url-settings.php:10
-#: includes/views/backend/settings-boxes/ciws-url-settings.php:10
 msgid "Open in Another tab"
 msgstr ""
 
 #: includes/views/backend/account-boxes/account-url-settings.php:20
-#: includes/views/backend/settings-boxes/ciws-url-settings.php:20
 msgid "URL for Desktop"
 msgstr ""
 
-#: includes/views/backend/account-boxes/account-url-settings.php:26
-#: includes/views/backend/account-boxes/account-url-settings.php:42
+#: includes/views/backend/account-boxes/account-url-settings.php:26 includes/views/backend/account-boxes/account-url-settings.php:42
 msgid "Api"
 msgstr ""
 
 #: includes/views/backend/account-boxes/account-url-settings.php:29
-#: includes/views/backend/settings-boxes/ciws-url-settings.php:33
 msgid "Web"
 msgstr ""
 
 #: includes/views/backend/account-boxes/account-url-settings.php:36
-#: includes/views/backend/settings-boxes/ciws-url-settings.php:40
 msgid "URL for Mobile"
 msgstr ""
 
 #: includes/views/backend/account-boxes/account-url-settings.php:45
-#: includes/views/backend/settings-boxes/ciws-url-settings.php:53
 msgid "Protocol"
 msgstr ""
 
-#: includes/views/backend/accounts/ciws-account-edit.php:14
-#: includes/views/backend/accounts/ciws-add-new-account.php:12
-#: includes/views/backend/ciws-main-settings.php:15
-#: includes/views/backend/floating-icons/ciws-floating-icon-settings.php:16
-msgid "Settings saved successfully."
+#: includes/views/backend/account-boxes/ciws-message-preview.php:3
+msgid "Message preview"
 msgstr ""
 
-#: includes/views/backend/accounts/ciws-account-edit.php:40
+#: includes/views/backend/account-boxes/ciws-message-preview.php:8
+msgid "Your team"
+msgstr ""
+
+#: includes/views/backend/account-boxes/ciws-message-preview.php:12
+msgid "Visitors can write their own message."
+msgstr ""
+
+#: includes/views/backend/account-boxes/ciws-message-preview.php:16
+msgid "Example page"
+msgstr ""
+
+#: includes/views/backend/account-boxes/ciws-message-preview.php:18
+msgid "Check the destination"
+msgstr ""
+
+#: includes/views/backend/account-boxes/ciws-message-preview.php:22 includes/views/backend/floating-icons/ciws-floating-icon-settings.php:44
+msgid "Desktop"
+msgstr ""
+
+#: includes/views/backend/account-boxes/ciws-message-preview.php:22
+msgid "Mobile"
+msgstr ""
+
+#: includes/views/backend/account-boxes/ciws-message-preview.php:27
+msgid "Each test opens a draft in WhatsApp. Check the number and message before sending."
+msgstr ""
+
+#: includes/views/backend/account-boxes/ciws-message-preview.php:29
+msgid "Test links will appear when this account has a valid number and is available."
+msgstr ""
+
+#: includes/views/backend/account-boxes/ciws-message-preview.php:31
+msgid "After saving, you can test desktop and mobile links before publishing."
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-edit.php:3 includes/views/backend/ciws-setup.php:77
+msgid "Edit account"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-edit.php:15
+msgid "Account saved successfully."
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-edit.php:26
+msgid "Account updated successfully."
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-edit.php:46
 msgid "Update account"
 msgstr ""
 
-#: includes/views/backend/accounts/ciws-account-lists.php:33
-msgid "Action"
+#: includes/views/backend/accounts/ciws-account-lists.php:19
+msgid "Account created."
 msgstr ""
 
-#: includes/views/backend/accounts/ciws-account-lists.php:80
-msgid "No accounts added yet"
+#: includes/views/backend/accounts/ciws-account-lists.php:19
+msgid "Account deleted."
 msgstr ""
 
-#: includes/views/backend/accounts/ciws-add-new-account.php:38
+#: includes/views/backend/accounts/ciws-account-lists.php:24
+msgid "No accounts yet"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:25
+msgid "Add a WhatsApp number to create your first button."
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:28
+msgid "WhatsApp accounts"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:31
+msgid "Account"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:32
+msgid "Status"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:34
+msgid "Actions"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:47
+msgid "Available"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:47
+msgid "Offline"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:49
+msgid "Check number"
+msgstr ""
+
+#. translators: %s: account name.
+#: includes/views/backend/accounts/ciws-account-lists.php:62
+#, php-format
+msgid "Copy shortcode for %s"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:64
+msgid "Copy"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:65
+msgid "Copied"
+msgstr ""
+
+#. translators: %s: account name.
+#: includes/views/backend/accounts/ciws-account-lists.php:74
+#, php-format
+msgid "Test and publish %s"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:74 includes/views/backend/ciws-setup.php:11
+msgid "Test and publish"
+msgstr ""
+
+#. translators: %s: account name.
+#: includes/views/backend/accounts/ciws-account-lists.php:76
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:76
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: account name.
+#: includes/views/backend/accounts/ciws-account-lists.php:78
+#, php-format
+msgid "Delete %s"
+msgstr ""
+
+#. translators: %s: account name.
+#: includes/views/backend/accounts/ciws-account-lists.php:79
+#, php-format
+msgid "Delete %s? Any placements that use this account will stop working."
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-account-lists.php:79
+msgid "Delete"
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-add-new-account.php:13 includes/views/backend/ciws-main-settings.php:14 includes/views/backend/floating-icons/ciws-floating-icon-settings.php:15
+msgid "Settings saved successfully."
+msgstr ""
+
+#: includes/views/backend/accounts/ciws-add-new-account.php:33
 msgid "Save account"
 msgstr ""
 
-#: includes/views/backend/ciws-main-settings.php:25
-msgid "URL Settings"
+#: includes/views/backend/ciws-main-settings.php:21
+msgid "Destinations"
 msgstr ""
 
-#: includes/views/backend/ciws-main-settings.php:26
-msgid "WooCommerce Button Option"
+#: includes/views/backend/ciws-main-settings.php:21
+msgid "Display rules"
+msgstr ""
+
+#: includes/views/backend/ciws-main-settings.php:23
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/views/backend/ciws-main-settings.php:43 includes/views/backend/floating-icons/ciws-floating-icon-settings.php:35
+msgid "Save changes"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:9
+msgid "In Settings, open Display rules and allow the floating button on desktop or mobile before publishing."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:11
+msgid "Set up a WhatsApp button"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:20
+msgid "Button published."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:21
+msgid "Check your site"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:22
+msgid "Undo publication"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:25
+msgid "Previous placement restored. Your saved number is still available."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:27
+msgid "This button is already configured here."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:30
+msgid "Your preview expired or its settings changed. Review the current destination and placement before publishing."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:32
+msgid "Undo is no longer available. Review the current placement below."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:36
+msgid "This account is offline. Open Edit account and enable availability to test or publish."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:37
+msgid "This account has an invalid number. Open Edit account to check the number and country code."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:39
+msgid "Account unavailable. Select another account."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:48
+msgid "Use a saved account"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:53 includes/views/backend/floating-icons/ciws-floating-icon-settings.php:40
+msgid "Preview"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:56
+msgid "Add a number"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:62
+msgid "Public name"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:63
+msgid "Sales team"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:64
+msgid "Enter a public name."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:65
+msgid "WhatsApp number with country code"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:66
+msgid "Include the country code and 5 to 15 digits, starting with a nonzero digit."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:67
+msgid "This number will be public once you publish."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:69
+msgid "Message for visitors to send (optional)"
+msgstr ""
+
+#. Keep the {title} and {url} placeholders unchanged.
+#: includes/views/backend/ciws-setup.php:70
+msgid "Hi, can you help me with {title}?"
+msgstr ""
+
+#. Keep the {title} and {url} placeholders unchanged.
+#: includes/views/backend/ciws-setup.php:71
+msgid "Use {title} or {url} for the current public page or product."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:72
+msgid "Save and preview"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:73
+msgid "Saving an account leaves your site layout unchanged."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:78
+msgid "Switch account"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:84
+msgid "Button placement"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:87
+msgid "Hidden on all devices"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:89
+msgid "Floating — bottom right"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:90
+msgid "Floating — bottom left"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:92
+msgid "WooCommerce — after product title"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:98
+msgid "Activate WooCommerce for product placements."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:100
+msgid "Publish button"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:102
+msgid "Other ways to display this account"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:103
+msgid "Paste this shortcode in a page or product template."
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:105
+msgid "Set up a team picker or greeting"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:107
+msgid "Current visibility"
+msgstr ""
+
+#: includes/views/backend/ciws-setup.php:109
+msgid "Check display and URL settings"
 msgstr ""
 
 #: includes/views/backend/floating-icon-boxes/floating-display-settings.php:9
@@ -222,96 +691,302 @@ msgstr ""
 msgid "Hide in Mobile"
 msgstr ""
 
-#: includes/views/backend/floating-icon-boxes/floating-icon-nav.php:6
-msgid "Select Accounts"
+#: includes/views/backend/floating-icon-boxes/floating-icon-nav.php:3
+msgid "Appearance"
 msgstr ""
 
-#: includes/views/backend/floating-icon-boxes/floating-icon-nav.php:7
-msgid "Layout Settings"
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:9 includes/views/frontend/ciws-floating-icon-with-box.php:15
+msgid "Choose a team member"
 msgstr ""
 
-#: includes/views/backend/floating-icon-boxes/floating-icon-nav.php:8
-msgid "Display Settings"
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:31
+msgid "Launcher style"
 msgstr ""
 
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:35
-msgid "Floating Icon Templates"
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:49 includes/views/backend/floating-icon-boxes/floating-layout-settings.php:51
+msgid "Launcher icon"
 msgstr ""
 
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:86
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:52
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:52
+msgid "Chat bubble"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:65
+msgid "Team picker layout"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:83
+msgid "Team picker title"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:91
+msgid "Team picker subtitle"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:95
+msgid "Select a team member to chat on WhatsApp."
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:100
+msgid "Reply information"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:104
+msgid "The team typically replies in a few minutes."
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:142
 msgid "Position"
 msgstr ""
 
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:94
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:150
 msgid "Right"
 msgstr ""
 
-#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:97
+#: includes/views/backend/floating-icon-boxes/floating-layout-settings.php:153
 msgid "Left"
 msgstr ""
 
 #: includes/views/backend/floating-icon-boxes/floating-select-account.php:11
-msgid "Select Account"
+msgid "Button behavior"
 msgstr ""
 
-#: includes/views/backend/settings-boxes/ciws-url-settings.php:28
-#: includes/views/backend/settings-boxes/ciws-url-settings.php:48
-msgid "API"
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:16
+msgid "Direct WhatsApp link"
 msgstr ""
 
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:11
-msgid "Button Status"
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:19
+msgid "Team picker"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:22
+msgid "Greeting"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:33 includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:31
+msgid "WhatsApp account"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:52
+msgid "No accounts added yet"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:62
+msgid "Find a team account"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:65
+msgid "Search by account name"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:68
+msgid "Enter at least three characters to find an account."
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:71
+msgid "Drag accounts or use the move buttons to change their display order."
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:78
+msgid "Move up"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:78
+msgid "Move down"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:84
+msgid "Remove"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/floating-select-account.php:92
+msgid "Selected team accounts"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/greeting-box-field.php:10 includes/views/backend/floating-icon-boxes/greeting-box-field.php:25
+msgid "Greeting heading"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/greeting-box-field.php:39 includes/views/backend/floating-icon-boxes/greeting-box-field.php:54
+msgid "Greeting message"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/greeting-box-field.php:67
+msgid "Chat button label"
+msgstr ""
+
+#: includes/views/backend/floating-icon-boxes/greeting-box-field.php:75 includes/views/backend/floating-icon-boxes/greeting-box-field.php:90
+msgid "Greeting footer"
+msgstr ""
+
+#: includes/views/backend/floating-icons/ciws-floating-icon-settings.php:41
+msgid "Preview size"
+msgstr ""
+
+#: includes/views/backend/floating-icons/ciws-floating-icon-settings.php:48
+msgid "Phone"
+msgstr ""
+
+#: includes/views/backend/floating-icons/ciws-floating-icon-settings.php:55
+msgid "Select the button to try the chat panel."
+msgstr ""
+
+#: includes/views/backend/floating-icons/ciws-floating-icon-settings.php:57
+msgid "Add a team account to preview the team picker."
+msgstr ""
+
+#: includes/views/backend/floating-icons/ciws-floating-icon-settings.php:58
+msgid "Choose an account that is available for chat to preview the button."
+msgstr ""
+
+#: includes/views/backend/floating-icons/ciws-floating-icon-settings.php:59
+msgid "Could not refresh the preview. Change a setting to try again."
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-display-settings.php:4
+msgid "Hide on the homepage"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-display-settings.php:5
+msgid "Hide on archive pages"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-display-settings.php:6
+msgid "Hide on desktop"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-display-settings.php:7
+msgid "Hide on mobile"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-display-settings.php:11
+msgid "These rules control the floating button. Embedded buttons keep their own placement."
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-url-settings.php:5
+msgid "Desktop destination"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-url-settings.php:6
+msgid "Mobile destination"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-url-settings.php:11
+msgid "Open in a new tab"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-url-settings.php:25
+msgid "WhatsApp Web"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-url-settings.php:26
+msgid "Open WhatsApp"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-url-settings.php:30
+msgid "Open WhatsApp can hand off to the installed app, depending on the browser and device."
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:9
+msgid "A sample product for testing button placement."
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:15
+msgid "Live preview"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:17
+msgid "Button turned off"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:18 includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:35
+msgid "Select an account"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:19
+msgid "Check the account number"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:30
+msgid "Sample product"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:39
+msgid "Add to cart"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:45
+msgid "Description"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-preview.php:46
+msgid "Reviews"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:12
+msgid "Before title"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:13
+msgid "After title"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:14
+msgid "Before Add to cart"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:15
+msgid "After Add to cart"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:16
+msgid "After product tabs"
 msgstr ""
 
 #: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:23
-msgid "WooCommerce Button Position"
+msgid "Show a product inquiry button"
 msgstr ""
 
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:28
-msgid "ciws-before-title"
-msgstr ""
-
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:30
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:66
-msgid "Before Title"
-msgstr ""
-
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:33
-msgid "ciws-after-title"
-msgstr ""
-
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:35
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:76
-msgid "After Title"
-msgstr ""
-
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:38
-msgid "ciws-before-cart"
-msgstr ""
-
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:40
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:86
-msgid "Before Cart"
-msgstr ""
-
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:43
-msgid "ciws-after-cart"
-msgstr ""
-
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:45
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:96
-msgid "After Cart"
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:46
+msgid "Choose an account or turn off the product inquiry button."
 msgstr ""
 
 #: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:48
-msgid "ciws-after-description"
+msgid "Add a WhatsApp account"
 msgstr ""
 
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:50
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:106
-msgid "After Long Description"
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:53
+msgid "Button position"
 msgstr ""
 
-#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:118
-msgid "Select WooCommerce Button Account"
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:65
+msgid "Placement examples"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:84
+msgid "Try a position in the preview. Your store stays the same until you save changes."
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:87
+msgid "Using a custom product template?"
+msgstr ""
+
+#: includes/views/backend/settings-boxes/ciws-woocommerce-settings.php:88
+msgid "If your template omits the selected section, turn off automatic placement above. Add the CIWS WhatsApp Icon block or paste the account shortcode into a Shortcode block in your Single Product template."
+msgstr ""
+
+#: includes/views/frontend/ciws-floating-icon-with-box.php:23 includes/views/frontend/ciws-greeting-template.php:36
+msgid "Close chat panel"
+msgstr ""
+
+#: includes/views/frontend/ciws-floating-icon-with-box.php:36
+msgid "Online"
+msgstr ""
+
+#: includes/views/frontend/ciws-greeting-template.php:33
+msgid "Start a conversation"
 msgstr ""

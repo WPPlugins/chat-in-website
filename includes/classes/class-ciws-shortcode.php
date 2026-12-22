@@ -11,18 +11,13 @@ if (!class_exists('CIWS_Shortcode')) {
 
         function ciws_shortcode($atts)
         {
-            if (isset($atts['id'])) {
-                $ac_id = $atts['id'];
-                $account_row = $this->get_account_row_by_id($ac_id);
-            }
-            else{
-                $account_row = '';
+            $account_row = self::get_account_row_by_id($atts['id'] ?? '');
+            if (!$account_row) {
+                return '';
             }
             ob_start();
             require CIWS_PATH . '/includes/views/frontend/ciws-shortcode.php';
-            $shortcode_html = ob_get_contents();
-            ob_clean();
-            return $shortcode_html;
+            return ob_get_clean();
         }
     }
         

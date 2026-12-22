@@ -19,8 +19,17 @@ if (!class_exists('CIWS_Admin')) {
 
             add_submenu_page(
                 'chat-in-website',
-                esc_html__('Add New Account', 'chat-in-website'),
-                esc_html__('Add New Account', 'chat-in-website'),
+                __('Accounts', 'chat-in-website'),
+                __('Accounts', 'chat-in-website'),
+                'manage_options',
+                'chat-in-website',
+                array($this, 'ciws_generate_main_page')
+            );
+
+            add_submenu_page(
+                'chat-in-website',
+                __('Add account', 'chat-in-website'),
+                __('Add account', 'chat-in-website'),
                 'manage_options',
                 'ciws-add-new-account',
                 array($this, 'ciws_add_new_account_settings_page')
@@ -28,8 +37,8 @@ if (!class_exists('CIWS_Admin')) {
 
             add_submenu_page(
                 'chat-in-website',
-                esc_html__('Floating Icon', 'chat-in-website'),
-                esc_html__('Floating Icon', 'chat-in-website'),
+                __('Floating button', 'chat-in-website'),
+                __('Floating button', 'chat-in-website'),
                 'manage_options',
                 'ciws-floating-icon',
                 array($this, 'ciws_floating_icon_settings_page')
@@ -48,28 +57,20 @@ if (!class_exists('CIWS_Admin')) {
 
 
         function ciws_generate_main_page() {
-            if (
-                isset($_GET['action'], $_GET['account_id'], ) &&
-                $_GET['action'] == 'edit_account' // Verify nonce
-            ) {
-                if (!empty($_GET['account_id'])) {
-                    $account_id = !empty($_GET['account_id']) ? absint($_GET['account_id']) : 0;
-                    $account_row = $this->get_account_row_by_id($account_id);
-
-                    if (empty($account_row)) {
-                        /* translators: %d is replaced with "account id" */
-                        echo sprintf(esc_html__("No account found with ID %d", 'chat-in-website'), esc_html($account_id));
-                    } else {
-                        $account_name = $account_row->account_name;
-                        $account_id = $account_row->account_id;
-                        $account_details = maybe_unserialize($account_row->ciws_account_details);
-                    }
-                    include CIWS_PATH . '/includes/views/backend/accounts/ciws-account-edit.php';
-                }
-            } else {
-
+            $account_id = self::query_id('account_id');
+            if (!$account_id || 'edit_account' !== self::query_key('action')) {
                 include CIWS_PATH . '/includes/views/backend/accounts/ciws-account-lists.php';
+                return;
             }
+            $account_row = self::get_account_row_by_id($account_id);
+            if (!$account_row) {
+                /* translators: %d: Account ID. */
+                printf(esc_html__('No account found with ID %d', 'chat-in-website'), (int) $account_id);
+                return;
+            }
+            $account_name = $account_row->account_name;
+            $account_details = maybe_unserialize($account_row->ciws_account_details);
+            include CIWS_PATH . '/includes/views/backend/accounts/ciws-account-edit.php';
         }
 
 

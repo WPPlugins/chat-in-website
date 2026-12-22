@@ -1,53 +1,23 @@
 <?php
-defined('ABSPATH') or die('No script kiddies please!!');
-$home_page = (!empty($ciws_main_settings['display']['home_page'])) ? 1 : 0;
-$archive_page = (!empty($ciws_main_settings['display']['archive_page'])) ? 1 : 0;
-$desktop = (!empty($ciws_main_settings['display']['desktop'])) ? 1 : 0;
-$mobile = (!empty($ciws_main_settings['display']['mobile'])) ? 1 : 0;
+defined('ABSPATH') || exit;
+$ciws_display_rules = array(
+    'home_page' => __('Hide on the homepage', 'chat-in-website'),
+    'archive_page' => __('Hide on archive pages', 'chat-in-website'),
+    'desktop' => __('Hide on desktop', 'chat-in-website'),
+    'mobile' => __('Hide on mobile', 'chat-in-website'),
+);
 ?>
-<div class="ciws-settings-section" data-settings-ref="display" style="display:none;">
-    <div class="ciws-field-wrap">
-        <label>
-            <?php esc_html_e('Hide in Homepage', 'chat-in-website'); ?>
-        </label>
-        <div class="ciws-field ciws-checkbox-toggle">
-            <input type="checkbox" name="ciws_main_settings[display][home_page]" value="1"
-                <?php checked($home_page, '1'); ?> />
-            <label></label>
+<div class="ciws-settings-section" id="ciws-panel-display" role="tabpanel" aria-labelledby="ciws-tab-display" data-settings-ref="display" <?php if ('display' !== ($ciws_current_tab ?? 'url')) echo 'style="display:none;"'; ?>>
+    <p class="ciws-panel-intro"><?php esc_html_e('These rules control the floating button. Embedded buttons keep their own placement.', 'chat-in-website'); ?></p>
+    <?php foreach ($ciws_display_rules as $ciws_key => $ciws_label) : ?>
+        <div class="ciws-field-wrap">
+            <label for="ciws-display-<?php echo esc_attr($ciws_key); ?>"><?php echo esc_html($ciws_label); ?></label>
+            <div class="ciws-field ciws-checkbox-toggle">
+                <input type="checkbox" id="ciws-display-<?php echo esc_attr($ciws_key); ?>"
+                    name="ciws_main_settings[display][<?php echo esc_attr($ciws_key); ?>]" value="1"
+                    <?php checked(!empty($ciws_main_settings['display'][$ciws_key])); ?>>
+                <label for="ciws-display-<?php echo esc_attr($ciws_key); ?>" aria-hidden="true"></label>
+            </div>
         </div>
-    </div>
-    <div class="ciws-field-wrap">
-        <label>
-            <?php esc_html_e('Hide in Archive Page', 'chat-in-website'); ?>
-        </label>
-        <div class="ciws-field ciws-checkbox-toggle">
-            <input type="checkbox" name="ciws_main_settings[display][archive_page]" value="1"
-                <?php checked($archive_page, '1'); ?> />
-            <label></label>
-        </div>
-    </div>
-
-    <div class="ciws-field-wrap">
-        <label>
-            <?php esc_html_e('Hide in Desktop', 'chat-in-website'); ?>
-        </label>
-        <div class="ciws-field ciws-checkbox-toggle">
-            <input type="checkbox" class="ciws-customize-status" name="ciws_main_settings[display][desktop]"
-                value="1" <?php checked($desktop, '1'); ?> />
-            <label></label>
-        </div>
-    </div>
-
-    <div class="ciws-field-wrap">
-        <label>
-            <?php esc_html_e('Hide in Mobile', 'chat-in-website'); ?>
-        </label>
-        <div class="ciws-field ciws-checkbox-toggle">
-            <input type="checkbox" class="ciws-customize-status" name="ciws_main_settings[display][mobile]"
-                value="1" <?php checked($mobile, '1'); ?> />
-            <label></label>
-        </div>
-    </div>
-
-
+    <?php endforeach; ?>
 </div>

@@ -1,58 +1,31 @@
 <?php
-defined('ABSPATH') or die('No script kiddies please!!');
-$url_open_tab = (!empty($ciws_main_settings['url']['open_in_new_tab'])) ? 1 : 0;
-$url_for_desktop = (!empty($ciws_main_settings['url']['url_for_desktop'])) ? $ciws_main_settings['url']['url_for_desktop'] : 'web';
-$url_for_mobile = (!empty($ciws_main_settings['url']['url_for_mobile'])) ? $ciws_main_settings['url']['url_for_mobile'] : 'api';
+defined('ABSPATH') || exit;
+$ciws_destinations = $ciws_main_settings['url'] ?? array();
+$ciws_devices = array(
+    'desktop' => array(__('Desktop destination', 'chat-in-website'), 'web', 'web'),
+    'mobile' => array(__('Mobile destination', 'chat-in-website'), 'protocol', 'api'),
+);
 ?>
-<div class="ciws-settings-section" data-settings-ref="url">
+<div class="ciws-settings-section" id="ciws-panel-url" role="tabpanel" aria-labelledby="ciws-tab-url" data-settings-ref="url" <?php if ('url' !== ($ciws_current_tab ?? 'url')) echo 'style="display:none;"'; ?>>
     <div class="ciws-field-wrap">
-        <label>
-            <?php esc_html_e('Open in Another tab', 'chat-in-website'); ?>
-        </label>
+        <label for="ciws-new-tab"><?php esc_html_e('Open in a new tab', 'chat-in-website'); ?></label>
         <div class="ciws-field ciws-checkbox-toggle">
-            <input type="checkbox" class="ciws-customize-status" name="ciws_main_settings[url][open_in_new_tab]"
-                value="1" <?php checked($url_open_tab, '1'); ?> />
-            <label></label>
+            <input type="checkbox" id="ciws-new-tab" name="ciws_main_settings[url][open_in_new_tab]" value="1" <?php checked(!empty($ciws_destinations['open_in_new_tab'])); ?>>
+            <label for="ciws-new-tab" aria-hidden="true"></label>
         </div>
     </div>
-    <div class="ciws-field-wrap">
-        <label>
-            <?php esc_html_e('URL for Desktop', 'chat-in-website'); ?>
-        </label>
-        <div class="ciws-field ciws-checkbox-toggle">
-            <input name="ciws_main_settings[url][url_for_desktop]" id="url_for_desktop" type="hidden"
-                value="<?php echo esc_attr($url_for_desktop); ?>" required="required" />
-            <button
-                class="button ciws-btn-web <?php echo esc_attr(($url_for_desktop == 'api') ? 'ciws-url-active' : ''); ?>"
-                value="api" type="button">
-                <?php esc_html_e('API', 'chat-in-website'); ?>
-            </button>
-            <button
-                class="button ciws-btn-web <?php echo esc_attr(($url_for_desktop == 'web') ? 'ciws-url-active' : ''); ?>"
-                value="web" type="button">
-                <?php esc_html_e('Web', 'chat-in-website'); ?>
-            </button>
+    <?php foreach ($ciws_devices as $ciws_device => list($ciws_label, $ciws_web_value, $ciws_default)) :
+        $ciws_key = 'url_for_' . $ciws_device;
+        $ciws_value = ($ciws_destinations[$ciws_key] ?? $ciws_default) === 'api' ? 'api' : $ciws_web_value;
+        ?>
+        <div class="ciws-field-wrap">
+            <span class="ciws-field-caption" aria-hidden="true"><?php echo esc_html($ciws_label); ?></span>
+            <fieldset class="ciws-field ciws-choice-field">
+                <legend class="screen-reader-text"><?php echo esc_html($ciws_label); ?></legend>
+                <label><input type="radio" name="ciws_main_settings[url][<?php echo esc_attr($ciws_key); ?>]" value="<?php echo esc_attr($ciws_web_value); ?>" <?php checked($ciws_value, $ciws_web_value); ?>> <?php esc_html_e('WhatsApp Web', 'chat-in-website'); ?></label>
+                <label><input type="radio" name="ciws_main_settings[url][<?php echo esc_attr($ciws_key); ?>]" value="api" <?php checked($ciws_value, 'api'); ?>> <?php esc_html_e('Open WhatsApp', 'chat-in-website'); ?></label>
+            </fieldset>
         </div>
-    </div>
-
-    <div class="ciws-field-wrap">
-        <label>
-            <?php esc_html_e('URL for Mobile', 'chat-in-website'); ?>
-        </label>
-        <div class="ciws-field ciws-checkbox-toggle">
-            <input name="ciws_main_settings[url][url_for_mobile]" id="url_for_mobile" type="hidden"
-                value="<?php echo esc_attr($url_for_mobile); ?>" required="required" />
-            <button
-                class="button ciws-btn-mob <?php echo esc_attr(($url_for_mobile == 'api') ? 'ciws-url-active' : ''); ?>"
-                value="api" type="button">
-                <?php esc_html_e('API', 'chat-in-website'); ?>
-            </button>
-            <button
-                class="button ciws-btn-mob <?php echo esc_attr(($url_for_mobile == 'protocol') ? 'ciws-url-active' : ''); ?>"
-                value="protocol" type="button">
-                <?php esc_html_e('Protocol', 'chat-in-website'); ?>
-            </button>
-        </div>
-    </div>
-
+    <?php endforeach; ?>
+    <p class="ciws-form-note"><?php esc_html_e('Open WhatsApp can hand off to the installed app, depending on the browser and device.', 'chat-in-website'); ?></p>
 </div>

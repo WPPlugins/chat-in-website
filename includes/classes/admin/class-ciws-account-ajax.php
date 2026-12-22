@@ -12,30 +12,15 @@ if (!class_exists('CIWS_Account_Ajax')) {
 
         function ciws_search_accounts()
         {
-            global $wpdb;
+            if (!current_user_can('manage_options') || !check_ajax_referer('ciws_account_search', 'nonce', false)) {
+                wp_send_json_error(array('message' => __('Permission denied.', 'chat-in-website')), 403);
+            }
             $search_term = isset($_POST['search']) ? sanitize_text_field(wp_unslash($_POST['search'])) : '';
+            if ($search_term === '') {
+                wp_send_json_success(array());
+            }
 
-            global $wpdb;
-
-            $table_name = esc_sql(CIWS_TABLE); // Make sure it's sanitized
-
-            $like = '%' . $wpdb->esc_like($search_term) . '%';
-
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-            $results = $wpdb->get_results(
-                $wpdb->prepare(
-                    "
-                    SELECT DISTINCT account_id, account_name
-                    FROM {$table_name}
-                    WHERE account_name LIKE %s
-                    ORDER BY account_id DESC
-                    ",
-                    $like
-                )
-            );
-
-
-            wp_send_json_success($results);
+            wp_send_json_success(CIWS_Library::accounts()->names($search_term));
         }
     }
 

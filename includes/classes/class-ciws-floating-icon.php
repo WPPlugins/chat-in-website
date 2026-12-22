@@ -1,40 +1,102 @@
 <?php
-defined('ABSPATH') or die('No script kiddies please!!');
+defined('ABSPATH') || exit;
+
 if (!class_exists('CIWS_Floating_Icon')) {
     class CIWS_Floating_Icon extends CIWS_Library {
-        function __construct() {
+        private $prepared;
 
-            add_action('wp_footer', [$this, 'ciws_floating_icon']);
+        public function __construct() {
+            add_action('wp_enqueue_scripts', array($this, 'prepare_public_icon'));
+            add_action('wp_footer', array($this, 'ciws_floating_icon'));
         }
 
-        function ciws_floating_icon() {
-            $ciws_floating_settings = get_option('ciws_floating_settings');
-            if (empty($ciws_floating_settings)) {
+        /** Decide before wp_head prints styles, reusing the same contacts at wp_footer. */
+        public function prepare_public_icon() {
+            $this->prepared = array();
+            $floating = get_option('ciws_floating_settings');
+            $settings = get_option('ciws_main_settings');
+            if (empty($floating) || !$this->ciws_should_show_floating_icon($settings)
+                || (!empty($settings['display']['desktop']) && !empty($settings['display']['mobile']))) {
                 return;
             }
-            $selected_account = (!empty($ciws_floating_settings['select_account']['ciws_floating_account_id'])) ? $ciws_floating_settings['select_account']['ciws_floating_account_id'] : '';
-            $account_row = $this->get_account_row_by_id($selected_account);
-            $account_details = maybe_unserialize($account_row->ciws_account_details);
-            
-            $box_status = (!empty($ciws_floating_settings['layout']['box_status'])) ? $ciws_floating_settings['layout']['box_status'] : 'none';
-          
-            $form_label = (!empty($ciws_floating_settings['layout']['form_label'])) ? $ciws_floating_settings['layout']['form_label'] : [];
-            $form_label_array = maybe_unserialize($form_label);
-            $ciws_main_settings = get_option('ciws_main_settings');
-            if (!$this->ciws_should_show_floating_icon($ciws_main_settings)) {
+
+            $contacts = self::get_contacts($floating, $settings);
+            if ($contacts) {
+                $this->prepared = array($floating, $settings, $contacts);
+                do_action('ciws_floating_assets', $floating['layout']['box_status'] ?? 'none');
+            }
+        }
+
+        public function ciws_floating_icon() {
+            if (null === $this->prepared) {
+                $this->prepare_public_icon();
+            }
+            if ($this->prepared) {
+                self::render(...$this->prepared);
+            }
+            $this->prepared = null;
+        }
+
+        private static function get_contacts($floating, $settings) {
+            $selection = $floating['select_account'] ?? array();
+            if ('floating' !== ($floating['layout']['box_status'] ?? 'none')) {
+                $row = self::get_account_row_by_id($selection['ciws_floating_account_id'] ?? '');
+                $contact = self::contact($row, $settings);
+                return !empty($contact['links']) ? array($contact) : array();
+            }
+
+            $contacts = array();
+            foreach (self::get_account_rows_by_ids($selection['ciws_floating_account_ids'] ?? '') as $row) {
+                $member = self::contact($row, $settings);
+                if ($member) {
+                    $contacts[] = $member;
+                }
+            }
+            return $contacts;
+        }
+
+        /** Resolve partially configured layouts the same way in the form and on the site. */
+        public static function launcher_layout($layout) {
+            $position = $layout['floating_position'] ?? '';
+            $template = $layout['floating_template'] ?? '';
+            return array(
+                'floating_position' => in_array($position, array('left', 'ciws-floating-left'), true)
+                    ? 'ciws-floating-left' : 'ciws-floating-right',
+                'floating_template' => is_string($template) && preg_match('/^ciws-floating-template-[1-6]$/D', $template)
+                    ? $template : 'ciws-floating-template-1',
+            );
+        }
+
+        public static function render($floating, $settings, $contacts = null, $preview = false) {
+            $contacts = $contacts ?? self::get_contacts($floating, $settings);
+            if (!$contacts) {
                 return;
             }
-            if ($box_status == 'greeting') {
-                include(CIWS_PATH . '/includes/views/frontend/ciws-greeting-template.php');
+            $contact = $contacts[0];
+            $layout = $floating['layout'] ?? array();
+            $mode = $layout['box_status'] ?? 'none';
+
+            $new_tab = !empty($settings['url']['open_in_new_tab']);
+            $classes = array_merge(array('ciws-floating-button-wrapper'), self::launcher_layout($layout));
+            if (!$preview && !empty($settings['display']['desktop'])) {
+                $classes[] = 'ciws-desktop-hide';
             }
-            elseif ($box_status == 'floating') {
-                include(CIWS_PATH . '/includes/views/frontend/ciws-floating-icon-with-box.php');
-            }  else {
-                include(CIWS_PATH . '/includes/views/frontend/ciws-floating-icon.php');
+            if (!$preview && !empty($settings['display']['mobile'])) {
+                $classes[] = 'ciws-mob-hide';
             }
+
+            $icon = 'chat-1' === ($layout['icon_img'] ?? '') ? 'chat-1' : 'ciws-whatsapp';
+            $icon_url = CIWS_IMG_DIR . '/' . $icon . '.svg';
+            $heading = !empty($layout['button_heading']) ? $layout['button_heading'] : __('Need Help? Chat with us', 'chat-in-website');
+            list($fill, $color, $light) = self::button_colors(!empty($layout['customize_status']) ? $layout : array());
+            if ($light) {
+                $classes[] = 'ciws-light-fill';
+            }
+            $background = $fill ? 'background-color:' . $fill : '';
+            $foreground = $color ? 'color:' . $color : '';
+            include CIWS_PATH . '/includes/views/frontend/ciws-floating-icon.php';
         }
     }
 
     new CIWS_Floating_Icon();
 }
- 

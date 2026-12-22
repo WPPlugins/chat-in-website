@@ -22,11 +22,7 @@ if (!class_exists('CIWS_API')) {
         }
         
         function ciws_get_accounts() {
-            global $wpdb;
-         
-            // Query to get account data
-           
-            $account_rows = $wpdb->get_results($wpdb->prepare("select * from %i order by account_id desc", CIWS_TABLE));
+            $account_rows = CIWS_Library::accounts()->all();
             $accounts = [];
         
             foreach ($account_rows as $account_row) {
@@ -34,6 +30,7 @@ if (!class_exists('CIWS_API')) {
                 $accounts[] = [
                     'id' => $account_row->account_id,
                     'name' => $account_row->account_name,
+                    'online' => CIWS_Library::is_online($ciws_account_details['account'] ?? array()),
                     'number' => !empty($ciws_account_details['account']['account_number']) ? $ciws_account_details['account']['account_number'] : '',
                     'default_msg' => !empty($ciws_account_details['account']['default_msg']) ? $ciws_account_details['account']['default_msg'] : ''
                 ];

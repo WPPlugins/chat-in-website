@@ -1,103 +1,87 @@
-<?php defined('ABSPATH') or die('No script kiddies please!!'); ?>
-
-<div class="wrap ciws-wrap">
-    <div class="ciws-header-relative">
-        <div class="ciws-header">
-            <h1 class="ciws-floatLeft">
-                <img src="<?php echo esc_url(CIWS_IMG_DIR . '/ciws-bknd-logo.png'); ?>" class="ciws-plugin-logo">
-            </h1>
-            <div class="aftm-header-btn-wrap">
-                <a class="ciws-preview-btn ciws-btn-secondary ciws-save-btn"
-                    href="<?php echo esc_url(admin_url('admin.php?page=ciws-add-new-account')); ?>">Add New Account</a>
-
-            </div>
+<?php
+defined('ABSPATH') || exit;
+$ciws_account_rows = CIWS_Library::accounts()->all();
+$ciws_page_title = __('Accounts', 'chat-in-website');
+?>
+<div class="wrap ciws-wrap ciws-accounts">
+    <header class="ciws-page-header">
+        <?php include CIWS_PATH . '/includes/views/backend/account-boxes/ciws-page-identity.php'; ?>
+        <div class="ciws-header-actions">
+            <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=ciws-add-new-account')); ?>"><?php esc_html_e('Add account', 'chat-in-website'); ?></a>
+            <a class="button button-primary" href="<?php echo esc_url(CIWS_Setup::url()); ?>"><?php esc_html_e('Quick setup', 'chat-in-website'); ?></a>
         </div>
-    </div>
-    <!-- End of header section -->
-
-    <h2 class="nav-tab-wrapper ciws-menu-list wp-clearfix">
-        <?php esc_html_e('Account Lists', 'chat-in-website'); ?>
-    </h2>
+    </header>
     <?php
-    if (!empty($_GET['message']) && $_GET['message'] == 5) {
+    $ciws_message = CIWS_Library::query_id('message');
+    if (in_array($ciws_message, array(3, 5), true)) :
         ?>
-        <div class="notice notice-info is-dismissible inline">
-            <p>
-                <?php esc_html_e('Account Created Successfully.', 'chat-in-website'); ?>
-            </p>
+        <div class="notice notice-success is-dismissible inline"><p>
+            <?php echo 5 === $ciws_message ? esc_html__('Account created.', 'chat-in-website') : esc_html__('Account deleted.', 'chat-in-website'); ?>
+        </p></div>
+    <?php endif; ?>
+    <?php if (!$ciws_account_rows) : ?>
+        <div class="ciws-accounts-empty">
+            <h2><?php esc_html_e('No accounts yet', 'chat-in-website'); ?></h2>
+            <p><?php esc_html_e('Add a WhatsApp number to create your first button.', 'chat-in-website'); ?></p>
         </div>
-        <?php
-    }
-    ?>
-
-    <div class="ciws-settings-wrap ciws-menu-list-wrap">
-        <div class="ciws-settings-section">
-            <table class="wp-list-table widefat fixed striped table-view-list posts">
-                <thead>
-                    <th>
-                        <?php esc_html_e('Account Name', 'chat-in-website'); ?>
-                    </th>
-                    <th>
-                        <?php esc_html_e('Shortcode', 'chat-in-website'); ?>
-                    </th>
-                    <th>
-                        <?php esc_html_e('Action', 'chat-in-website'); ?>
-                    </th>
-                </thead>
-                <tbody>
-                    <?php
-                    global $wpdb;
-
-                    $account_rows = $wpdb->get_results($wpdb->prepare("select * from %i order by account_id desc", CIWS_TABLE));
-                    if (!empty($account_rows)) {
-                        foreach ($account_rows as $account_row) {
-                            $ciws_account_details = maybe_unserialize($account_row->ciws_account_details);
-                            $account_id = $account_row->account_id;
-
-                            $ac_id = (!empty($account_id)) ? $account_id : '';
-                            $ciws_shortcode = '[ciws id=' . $ac_id . ']';
-                    ?>
-                    <tr>
-                        <td>
-                            <a
-                                href="<?php echo esc_url(admin_url('admin.php?page=chat-in-website&account_id=' . $account_row->account_id . '&action=edit_account')); ?>">
-                                <?php echo esc_html($account_row->account_name); ?>
-                            </a>
-
-                        </td>
-                        <td>
-                            <div class="fpsm-shortcode-display">
-                                <span class="ciws-shortcode-preview"><?php echo esc_html($ciws_shortcode); ?></span>
-                                <span class="ciws-clipboard-copy"><i class="fas fa-clipboard-list"></i></span>
+    <?php else : ?>
+        <table class="ciws-accounts-table" role="table" aria-label="<?php esc_attr_e('WhatsApp accounts', 'chat-in-website'); ?>">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th scope="col" role="columnheader"><?php esc_html_e('Account', 'chat-in-website'); ?></th>
+                    <th scope="col" role="columnheader"><?php esc_html_e('Status', 'chat-in-website'); ?></th>
+                    <th scope="col" role="columnheader"><?php esc_html_e('Shortcode', 'chat-in-website'); ?></th>
+                    <th scope="col" role="columnheader"><?php esc_html_e('Actions', 'chat-in-website'); ?></th>
+                </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <?php foreach ($ciws_account_rows as $ciws_account_row) :
+                $ciws_details = maybe_unserialize($ciws_account_row->ciws_account_details);
+                $ciws_id = (int) $ciws_account_row->account_id;
+                $ciws_name = $ciws_account_row->account_name;
+                $ciws_edit_url = admin_url('admin.php?page=chat-in-website&action=edit_account&account_id=' . $ciws_id);
+                $ciws_delete_url = add_query_arg(array('action' => 'ciws_delete_account_action', 'account_id' => $ciws_id,
+                    '_wpnonce' => wp_create_nonce('ciws_delete_account_' . $ciws_id)), admin_url('admin-post.php'));
+                $ciws_number_valid = '' !== CIWS_Library::normalize_number($ciws_details['account']['account_number'] ?? '');
+                $ciws_online = $ciws_number_valid && CIWS_Library::is_online($ciws_details['account'] ?? array());
+                $ciws_status = $ciws_online ? __('Available', 'chat-in-website') : __('Offline', 'chat-in-website');
+                if (!$ciws_number_valid) {
+                    $ciws_status = __('Check number', 'chat-in-website');
+                }
+                ?>
+                <tr role="row">
+                    <th scope="row" role="rowheader" class="ciws-account-cell-name"><?php echo esc_html($ciws_name); ?></th>
+                    <td role="cell" class="ciws-account-availability">
+                        <span class="ciws-account-state<?php echo $ciws_online ? ' is-online' : ''; ?>"><?php echo esc_html($ciws_status); ?></span>
+                    </td>
+                    <td role="cell" class="ciws-account-shortcode">
+                        <div class="ciws-copy-field">
+                            <div class="ciws-copy-group">
+                                <code class="ciws-shortcode-preview">[ciws id="<?php echo esc_attr($ciws_id); ?>"]</code>
+                                <button type="button" class="button ciws-clipboard-copy"
+                                    aria-label="<?php /* translators: %s: account name. */ echo esc_attr(sprintf(__('Copy shortcode for %s', 'chat-in-website'), $ciws_name)); ?>"
+                                    aria-describedby="ciws-copy-status-<?php echo esc_attr($ciws_id); ?>">
+                                    <span class="ciws-copy-label"><?php esc_html_e('Copy', 'chat-in-website'); ?></span>
+                                    <span class="ciws-copied-label" aria-hidden="true"><?php esc_html_e('Copied', 'chat-in-website'); ?></span>
+                                </button>
                             </div>
-                        </td>
-
-                        <td>
-
-                            <a class="ciws-account-list-icon ciws-list-edit"
-                                href="<?php echo esc_url(admin_url('admin.php?page=chat-in-website&account_id=' . $account_row->account_id . '&action=edit_account')); ?>">
-                                <span class="dashicons dashicons-edit ciws-edit-be"><span
-                                        class="ciws-backend-edit"></span></span></a>
-                            <?php $account_delete_nonce = wp_create_nonce('ciwo_account_delete_nonce'); ?>
-                            <a class="ciws-account-list-icon ciws-list-delete"
-                                href="<?php echo esc_url(admin_url('admin-post.php?action=ciws_delete_account_action&account_id=' . $account_row->account_id . '&_wpnonce=' . $account_delete_nonce)); ?>"
-                                onclick="return confirm('Are you sure you want to delete this account?');"><span
-                                    class="dashicons dashicons-trash ciws-trash-be"><span class="ciws-backend-trash">
-                                    </span></span></a>
-
-                    </tr>
-                    <?php }
-                    } else { ?>
-                    <tr>
-                        <td colspan="3">
-                            <?php echo esc_html_e("No accounts added yet", 'chat-in-website'); ?>
-                        </td>
-
-
-                    </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
-
-    </div>
+                            <small class="ciws-copy-status screen-reader-text" id="ciws-copy-status-<?php echo esc_attr($ciws_id); ?>" role="status"></small>
+                        </div>
+                    </td>
+                    <td role="cell" class="ciws-account-management">
+                        <div class="ciws-account-actions">
+                            <a class="button ciws-test-account" href="<?php echo esc_url(CIWS_Setup::url($ciws_id)); ?>"
+                                aria-label="<?php /* translators: %s: account name. */ echo esc_attr(sprintf(__('Test and publish %s', 'chat-in-website'), $ciws_name)); ?>"><?php esc_html_e('Test and publish', 'chat-in-website'); ?></a>
+                            <a class="ciws-edit-link" href="<?php echo esc_url($ciws_edit_url); ?>"
+                                aria-label="<?php /* translators: %s: account name. */ echo esc_attr(sprintf(__('Edit %s', 'chat-in-website'), $ciws_name)); ?>"><?php esc_html_e('Edit', 'chat-in-website'); ?></a>
+                            <a class="ciws-remove-link" href="<?php echo esc_url($ciws_delete_url); ?>"
+                                aria-label="<?php /* translators: %s: account name. */ echo esc_attr(sprintf(__('Delete %s', 'chat-in-website'), $ciws_name)); ?>"
+                                data-confirm="<?php /* translators: %s: account name. */ echo esc_attr(sprintf(__('Delete %s? Any placements that use this account will stop working.', 'chat-in-website'), $ciws_name)); ?>"><?php esc_html_e('Delete', 'chat-in-website'); ?></a>
+                        </div>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</div>
